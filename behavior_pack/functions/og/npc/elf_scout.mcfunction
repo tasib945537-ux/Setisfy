@@ -1,0 +1,1 @@
+tellraw @s {"rawtext":[{"text":"§aSylvi: The old forest paths are easy to miss. Respect the woodland and its secrets.\n§7[Sylvi the Elf Scout] §fDialogue is a lightweight starter interaction. More quest branches can be added here."}]}
