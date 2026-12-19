@@ -1,0 +1,3 @@
+execute if score @s og_quest matches 7 if entity @s[hasitem={item=oak_log,quantity=12..}] run function og/quests/reward_main04
+execute unless score @s og_quest matches 7 run tellraw @s {"rawtext":[{"text":"§cEpisode 04 is not active."}]}
+execute if score @s og_quest matches 7 unless entity @s[hasitem={item=oak_log,quantity=12..}] run tellraw @s {"rawtext":[{"text":"§cCollect 12 Oak Logs and return to Rowan."}]}
