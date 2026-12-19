@@ -19,8 +19,7 @@ function markBootstrapped() {
 
 function bootstrap(player) {
   if (isBootstrapped()) return;
-  const dim = player.dimension;
-  try {
+    try {
     player.runCommand("function og/setup/install");
     player.runCommand("function og/setup/starter_village");
     player.runCommand("function og/setup/spawn_npcs");
@@ -124,7 +123,7 @@ if (chatSignal && typeof chatSignal.subscribe === "function") {
     const npc = nearby.find((entity) => {
       const name = String(entity.nameTag ?? "").toLowerCase();
       if (!name) return false;
-      const first = name.split(/\\s+/)[0].replace(/[^a-z0-9]/g, "");
+      const first = name.split(/\s+/)[0].replace(/[^a-z0-9]/g, "");
       return lower.startsWith(first + ",") || lower.startsWith(first + " ") || lower.startsWith(name + ",");
     });
     if (!npc) return;
