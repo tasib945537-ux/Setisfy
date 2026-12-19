@@ -1,0 +1,11 @@
+{
+  "format_version":"1.10.0",
+  "minecraft:client_entity":{"description":{
+    "identifier":"og:ash_drake",
+    "materials":{"default":"entity_alphatest"},
+    "textures":{"default":"textures/entity/piglin/piglin"},
+    "geometry":{"default":"geometry.humanoid"},
+    "render_controllers":["controller.render.default"],
+    "spawn_egg":{"base_color":"#7A281A","overlay_color":"#FF9B38"}
+  }}
+}
