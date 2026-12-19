@@ -3,7 +3,7 @@
   "minecraft:client_entity":{"description":{
     "identifier":"og:mire_behemoth",
     "materials":{"default":"entity_alphatest"},
-    "textures":{"default":"textures/entity/zombie/zombie",
+    "textures":{"default":"textures/entity/zombie/zombie"},
     "geometry":{"default":"geometry.zombie"},
     "render_controllers":["controller.render.default"],
     "spawn_egg":{"base_color":"#314D28","overlay_color":"#9CCB62"}
