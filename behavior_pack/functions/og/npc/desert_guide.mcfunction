@@ -1,0 +1,1 @@
+tellraw @s {"rawtext":[{"text":"§eZara: Carry supplies before crossing the sands. The desert is wide and water is precious.\n§7[Zara the Desert Guide] §fDialogue is a lightweight starter interaction. More quest branches can be added here."}]}
