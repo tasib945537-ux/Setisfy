@@ -3,7 +3,7 @@
   "minecraft:client_entity":{"description":{
     "identifier":"og:frost_warden",
     "materials":{"default":"entity_alphatest"},
-    "textures":{"default":"textures/entity/stray/stray"},
+    "textures":{"default":"textures/entity/frost_warden"},
     "geometry":{"default":"geometry.humanoid"},
     "render_controllers":["controller.render.default"],
     "spawn_egg":{"base_color":"#4A7898","overlay_color":"#D8F4FF"}
