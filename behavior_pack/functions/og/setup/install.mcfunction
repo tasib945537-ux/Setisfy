@@ -9,11 +9,20 @@ scoreboard objectives add og_quest dummy Quest
 scoreboard objectives add og_sidequest dummy SideQuest
 scoreboard objectives add og_rep dummy Reputation
 scoreboard objectives add og_gear dummy GearTier
-execute unless score @s og_gear matches 0.. run scoreboard players set @s og_gear 0
 scoreboard objectives add og_guild_member dummy GuildMember
 scoreboard objectives add og_guild_rank dummy GuildRank
 scoreboard objectives add og_guild dummy GuildBank
 scoreboard objectives add og_party dummy Party
+scoreboard objectives add og_warriorpower dummy SkillNode
+scoreboard objectives add og_warriorguard dummy SkillNode
+scoreboard objectives add og_archershot dummy SkillNode
+scoreboard objectives add og_archerfocus dummy SkillNode
+scoreboard objectives add og_mageember dummy SkillNode
+scoreboard objectives add og_magemana dummy SkillNode
+scoreboard objectives add og_roguestep dummy SkillNode
+scoreboard objectives add og_rogueedge dummy SkillNode
+scoreboard objectives add og_clericheal dummy SkillNode
+scoreboard objectives add og_clericward dummy SkillNode
 execute unless score @s og_level matches 1.. run scoreboard players set @s og_level 1
 execute unless score @s og_xp matches 0.. run scoreboard players set @s og_xp 0
 execute unless score @s og_gold matches 0.. run scoreboard players set @s og_gold 50
@@ -26,4 +35,14 @@ execute unless score @s og_rep matches 0.. run scoreboard players set @s og_rep 
 execute unless score @s og_guild_member matches 0.. run scoreboard players set @s og_guild_member 0
 execute unless score @s og_guild_rank matches 0.. run scoreboard players set @s og_guild_rank 0
 execute unless score $og_guild_bank og_guild matches 0.. run scoreboard players set $og_guild_bank og_guild 0
-tellraw @s {"rawtext":[{"text":"§6SATISFY PROFILE READY!§r\n§eExisting level, XP, Gold and Guild data are preserved.\n§7Use /function og/menu/main"}]}
+execute unless score @s og_warriorpower matches 0.. run scoreboard players set @s og_warriorpower 0
+execute unless score @s og_warriorguard matches 0.. run scoreboard players set @s og_warriorguard 0
+execute unless score @s og_archershot matches 0.. run scoreboard players set @s og_archershot 0
+execute unless score @s og_archerfocus matches 0.. run scoreboard players set @s og_archerfocus 0
+execute unless score @s og_mageember matches 0.. run scoreboard players set @s og_mageember 0
+execute unless score @s og_magemana matches 0.. run scoreboard players set @s og_magemana 0
+execute unless score @s og_roguestep matches 0.. run scoreboard players set @s og_roguestep 0
+execute unless score @s og_rogueedge matches 0.. run scoreboard players set @s og_rogueedge 0
+execute unless score @s og_clericheal matches 0.. run scoreboard players set @s og_clericheal 0
+execute unless score @s og_clericward matches 0.. run scoreboard players set @s og_clericward 0
+tellraw @s {"rawtext":[{"text":"§6SATISFY PROFILE READY!§r\n§eExisting progression is preserved.\n§7Use /function og/menu/main"}]}
