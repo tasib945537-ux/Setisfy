@@ -1,0 +1,1 @@
+tellraw @s {"rawtext":[{"text":"§aOrin: Treat creatures with care. A calm companion can make a long journey easier.\n§7[Orin the Beast Tamer] §fDialogue is a lightweight starter interaction. More quest branches can be added here."}]}
