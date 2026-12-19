@@ -35,14 +35,9 @@ function buildHouse(player, x, y, z, style, size) {
   const wall = style === "stone" ? "stone_bricks" : style === "sand" ? "sandstone" : style === "spruce" ? "spruce_planks" : "oak_planks";
   const roofBlock = style === "sand" ? "cut_sandstone" : style === "spruce" ? "spruce_planks" : style === "stone" ? "stone_bricks" : "oak_planks";
   run(player, `fill ${x1} ${y} ${z1} ${x2} ${y} ${z2} ${wall}`);
-  run(player, `fill ${x1} ${y+1} ${z1} ${x2} ${roof-1} ${z1} ${wall}`);
-  run(player, `fill ${x1} ${y+1} ${z2} ${x2} ${roof-1} ${z2} ${wall}`);
-  run(player, `fill ${x1} ${y+1} ${z1} ${x1} ${roof-1} ${z2} ${wall}`);
-  run(player, `fill ${x2} ${y+1} ${z1} ${x2} ${roof-1} ${z2} ${wall}`);
+  run(player, `fill ${x1} ${y+1} ${z1} ${x2} ${roof-1} ${z2} ${wall} hollow`);
   run(player, `fill ${x1-1} ${roof} ${z1-1} ${x2+1} ${roof} ${z2+1} ${roofBlock}`);
   run(player, `fill ${x-1} ${y+1} ${z1} ${x+1} ${y+2} ${z1} air`);
-  run(player, `setblock ${x} ${y+1} ${z1} air`);
-  run(player, `setblock ${x} ${y+2} ${z1} air`);
   run(player, `setblock ${x-2} ${y+1} ${z1} glass_pane`);
   run(player, `setblock ${x+2} ${y+1} ${z1} glass_pane`);
   run(player, `setblock ${x} ${y+1} ${z} crafting_table`);
