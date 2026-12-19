@@ -1,0 +1,1 @@
+tellraw @s {"rawtext":[{"text":"§aKael: Watch the tree line and follow the trails. The forest rewards careful explorers.\n§7[Kael the Ranger] §fDialogue is a lightweight starter interaction. More quest branches can be added here."}]}
