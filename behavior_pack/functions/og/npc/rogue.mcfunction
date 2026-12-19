@@ -1,0 +1,1 @@
+tellraw @s {"rawtext":[{"text":"§7Riven: Explore quietly, look for hidden routes, and never ignore a suspicious chest.\n§7[Riven the Rogue] §fDialogue is a lightweight starter interaction. More quest branches can be added here."}]}
