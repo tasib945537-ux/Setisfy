@@ -1,0 +1,26 @@
+{
+  "format_version":"1.21.0",
+  "minecraft:entity":{
+    "description":{"identifier":"og:mire_behemoth","is_spawnable":true,"is_summonable":true,"is_experimental":false},
+    "components":{
+      "minecraft:type_family":{"family":["monster","og_boss"]},
+      "minecraft:health":{"value":260,"max":260},
+      "minecraft:attack":{"damage":16},
+      "minecraft:movement":{"value":0.19},
+      "minecraft:follow_range":{"value":32},
+      "minecraft:collision_box":{"width":2.0,"height":3.8},
+      "minecraft:physics":{},
+      "minecraft:movement.basic":{},
+      "minecraft:navigation.walk":{"can_path_over_water":true,"avoid_water":false},
+      "minecraft:loot":{"table":"loot_tables/entities/mire_behemoth.json"},
+      "minecraft:nameable":{},
+      "minecraft:boss":{"should_darken_sky":true,"hud_range":46,"name":"Mire Behemoth"},
+      "minecraft:behavior.float":{"priority":0},
+      "minecraft:behavior.nearest_attackable_target":{"priority":1,"must_see":false,"within_radius":32,"entity_types":[{"filters":{"test":"is_family","subject":"other","value":"player"},"max_dist":32}]},
+      "minecraft:behavior.melee_attack":{"priority":2,"track_target":true,"speed_multiplier":0.9},
+      "minecraft:behavior.random_stroll":{"priority":6,"speed_multiplier":0.55},
+      "minecraft:behavior.look_at_player":{"priority":7,"look_distance":10},
+      "minecraft:behavior.random_look_around":{"priority":8}
+    }
+  }
+}
