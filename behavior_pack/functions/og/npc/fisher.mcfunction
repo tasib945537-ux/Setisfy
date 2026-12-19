@@ -1,0 +1,1 @@
+tellraw @s {"rawtext":[{"text":"§bMako: Rivers and shores are peaceful places to gather food. Keep an eye on the water.\n§7[Mako the Fisher] §fDialogue is a lightweight starter interaction. More quest branches can be added here."}]}
