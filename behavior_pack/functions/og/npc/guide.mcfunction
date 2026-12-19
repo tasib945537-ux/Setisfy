@@ -1,0 +1,1 @@
+tellraw @s {"rawtext":[{"text":"§e[ROWAN — VILLAGE GUIDE]\n§f"Ah, a new player! Welcome to Valoria. Satisfy is vast. Learn the land before chasing legends."\n§aQuest: First Day in Satisfy\n§7Run /function og/quests/accept_main01"}]}
