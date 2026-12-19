@@ -3,6 +3,35 @@ import { world, system } from "@minecraft/server";
 const BOOT_OBJECTIVE = "og_runtime";
 const BOOT_MARKER = "$world_bootstrapped";
 const RADIUS = 14;
+let bootstrapInProgress = false;
+
+const NPC_NAMES = [
+  "Rowan the Guide", "Bram the Guard", "Mira the Farmer", "Elowen the Archivist",
+  "Doran the Blacksmith", "Pip the Merchant", "Nessa the Innkeeper", "Ari the Healer",
+  "Kael the Ranger", "Sylvi the Elf Scout", "Thorin the Dwarf", "Zara the Desert Guide",
+  "Frost the Ice Warden", "Riven the Rogue", "Lyra the Mage", "Orin the Beast Tamer",
+  "Vexa the Enchanter", "Cedric the Guild Master", "Iris the Royal Envoy", "Mako the Fisher",
+  "Bela the Cook", "Rune the Treasure Hunter"
+];
+
+function spawnRandomNpcs(player) {
+  const dimension = player.dimension;
+  const base = player.location;
+  for (let i = 0; i < NPC_NAMES.length; i++) {
+    const angle = Math.random() * Math.PI * 2;
+    const radius = 5 + Math.random() * 13;
+    const x = Math.floor(base.x + Math.cos(angle) * radius);
+    const z = Math.floor(base.z + Math.sin(angle) * radius);
+    const y = Math.floor(base.y);
+    try {
+      const npc = dimension.spawnEntity("minecraft:villager", { x, y, z });
+      npc.nameTag = NPC_NAMES[i];
+      npc.addTag("og_named_npc");
+    } catch (e) {
+      player.sendMessage("§cCould not place " + NPC_NAMES[i] + ". Try a clearer spawn area.");
+    }
+  }
+}
 
 function objective(name) {
   return world.scoreboard.getObjective(name) ?? world.scoreboard.addObjective(name, name);
@@ -18,16 +47,19 @@ function markBootstrapped() {
 }
 
 function bootstrap(player) {
-  if (isBootstrapped()) return;
-    try {
+  if (isBootstrapped() || bootstrapInProgress) return;
+  bootstrapInProgress = true;
+  try {
     player.runCommand("function og/setup/install");
     player.runCommand("function og/setup/starter_village");
-    player.runCommand("function og/setup/spawn_npcs");
+    spawnRandomNpcs(player);
     player.runCommand("function og/menu/main");
     markBootstrapped();
     player.sendMessage("§6[ SATISFY ]§r World setup completed automatically. Talk to nearby NPCs by name in chat.");
   } catch (e) {
     player.sendMessage("§c[SATISFY] Automatic setup hit an error. Please report this message: " + String(e));
+  } finally {
+    bootstrapInProgress = false;
   }
 }
 
