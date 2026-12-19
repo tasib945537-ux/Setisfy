@@ -1,0 +1,1 @@
+tellraw @s {"rawtext":[{"text":"§a[LYRA — MERCHANT]\n§f"Roads bring stories. Desert caravans carry strange maps—if you have enough gold."\n§eHint: search ruins and ask travellers for treasure-map clues."}]}
