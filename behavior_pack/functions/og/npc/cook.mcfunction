@@ -1,0 +1,1 @@
+tellraw @s {"rawtext":[{"text":"§eBela: A prepared meal helps every adventurer. Gather ingredients and cook before a long trip.\n§7[Bela the Cook] §fDialogue is a lightweight starter interaction. More quest branches can be added here."}]}
