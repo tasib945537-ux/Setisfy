@@ -1,0 +1,3 @@
+execute if score @s og_quest matches 6 run scoreboard players set @s og_quest 7
+execute if score @s og_quest matches 7 run tellraw @s {"rawtext":[{"text":"§6✦ EPISODE 04 — SHADOWS AT THE WATCH ✦\n§eThe Forgotten Watch sends a signal fire. Rowan needs timber to repair the lookout.\n§aOBJECTIVE: Bring 12 Oak Logs to Rowan.\n§dREWARD: 160 XP • 70 Gold • 10 Reputation"}]}
+execute unless score @s og_quest matches 7 run tellraw @s {"rawtext":[{"text":"§cComplete Episode 03 first."}]}
