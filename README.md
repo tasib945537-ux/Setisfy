@@ -52,7 +52,7 @@ These are first-pass pixel-art skins. Boss geometry is still based on the curren
 
 ## Source review notes
 
-- The repository currently contains 154 tracked files across behavior/resource packs, scripts, functions, docs and workflows.
+- The repository currently contains 200 tracked files across behavior/resource packs, scripts, functions, docs and workflows.
 - All checked behavior entity, item, loot-table, recipe and animation JSON files parsed successfully during source review.
 - The Script API chat listener remains dependent on the pre-release chat-send event and needs an in-game check on the target Bedrock version.
 - Level/XP progression is not yet a complete automatic loop; some quests award XP, but an automatic XP threshold/level-up and Skill Point award system still needs implementation.
