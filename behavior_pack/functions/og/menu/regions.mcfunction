@@ -1,0 +1,1 @@
+tellraw @s {"rawtext":[{"text":"§6WORLD ATLAS\n§aVALORIA — green heartland\n§6KHAZAR DUNES — desert traders and ruins\n§bFROSTVEIL — frozen passes\n§2ELDERWOOD — deep forest\n§cASHEN FRONTIER — dangerous endgame land\n§7Region lore is ready; full custom terrain is future work."}]}
