@@ -1,0 +1,31 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "og:dragon_slayer"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      " BS",
+      " NS",
+      " S "
+    ],
+    "key": {
+      "B": {
+        "item": "minecraft:blaze_rod"
+      },
+      "N": {
+        "item": "minecraft:netherite_ingot"
+      },
+      "S": {
+        "item": "minecraft:stick"
+      }
+    },
+    "result": {
+      "item": "og:dragon_slayer",
+      "count": 1
+    }
+  }
+}
