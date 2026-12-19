@@ -4,6 +4,7 @@ scoreboard objectives add og_gold dummy Gold
 scoreboard objectives add og_sp dummy SkillPoints
 scoreboard objectives add og_class dummy Class
 scoreboard objectives add og_quest dummy Quest
+scoreboard objectives add og_sidequest dummy SideQuest
 scoreboard objectives add og_rep dummy Reputation
 scoreboard objectives add og_guild_member dummy GuildMember
 scoreboard objectives add og_guild_rank dummy GuildRank
