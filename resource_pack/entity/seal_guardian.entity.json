@@ -7,7 +7,7 @@
         "default": "entity_alphatest"
       },
       "textures": {
-        "default": "textures/entity/zombie/zombie"
+        "default": "textures/entity/seal_guardian"
       },
       "geometry": {
         "default": "geometry.zombie"
