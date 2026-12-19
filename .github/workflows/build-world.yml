@@ -13,12 +13,14 @@ permissions:
 jobs:
   build-world:
     if: ${{ inputs.accept_eula == true }}
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-22.04
     steps:
       - uses: actions/checkout@v4
       - name: Download official Bedrock Dedicated Server
         run: |
-          curl -fL --retry 3 "https://www.minecraft.net/bedrockdedicatedserver/bin-linux/bedrock-server-1.21.132.1.zip" -o bds.zip
+          curl --http1.1 -fL --retry 6 --retry-all-errors --retry-delay 3 --connect-timeout 30 --max-time 600 -A "Mozilla/5.0" "https://www.minecraft.net/bedrockdedicatedserver/bin-linux/bedrock-server-1.21.132.1.zip" -o bds.zip
+          test -s bds.zip
+          unzip -tq bds.zip
           mkdir bds
           unzip -q bds.zip -d bds
           chmod +x bds/bedrock_server
@@ -47,7 +49,6 @@ jobs:
           default-player-permission-level=operator
           texturepack-required=false
           EOF
-          # Start the official server long enough to create and flush its LevelDB world.
           (sleep 35; echo stop) | timeout 100s ./bedrock_server || test $? -eq 124
           test -d worlds/SATISFY/db
           test -f worlds/SATISFY/level.dat
