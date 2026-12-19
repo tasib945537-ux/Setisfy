@@ -1,0 +1,1 @@
+tellraw @s {"rawtext":[{"text":"§dIris: The kingdoms are connected by trade and trust. Your choices can shape your standing.\n§7[Iris the Royal Envoy] §fDialogue is a lightweight starter interaction. More quest branches can be added here."}]}
