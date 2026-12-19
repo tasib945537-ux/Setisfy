@@ -1,2 +1,2 @@
-scoreboard players set @s og_quest 2
-tellraw @s {"rawtext":[{"text":"§aQuest accepted: Field Supplies. Collect 16 wheat and return to Farmer Mira."}]}
+scoreboard players set @s og_sidequest 1
+tellraw @s {"rawtext":[{"text":"§dSIDE QUEST ACCEPTED: FIELD SUPPLIES\n§eMira's harvest is low. Collect 16 Wheat and return to her.\n§aREWARD: 35 XP • 20 Gold"}]}
