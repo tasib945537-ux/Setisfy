@@ -1,0 +1,1 @@
+tellraw @s {"rawtext":[{"text":"§6Cedric: Adventurer, build your reputation through quests and exploration. Great ranks must be earned.\n§7[Cedric the Guild Master] §fDialogue is a lightweight starter interaction. More quest branches can be added here."}]}
