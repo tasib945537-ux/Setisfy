@@ -21,10 +21,10 @@ function bootstrap(player) {
   if (isBootstrapped()) return;
   const dim = player.dimension;
   try {
-    dim.runCommand("function og/setup/install");
-    dim.runCommand("function og/setup/starter_village");
-    dim.runCommand("function og/setup/spawn_npcs");
-    dim.runCommand("function og/menu/main");
+    player.runCommand("function og/setup/install");
+    player.runCommand("function og/setup/starter_village");
+    player.runCommand("function og/setup/spawn_npcs");
+    player.runCommand("function og/menu/main");
     markBootstrapped();
     player.sendMessage("§6[ SATISFY ]§r World setup completed automatically. Talk to nearby NPCs by name in chat.");
   } catch (e) {
