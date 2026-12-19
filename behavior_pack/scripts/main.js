@@ -89,7 +89,7 @@ function spawnRandomNpcs(player) {
     const z = Math.floor(base.z + Math.sin(angle) * radius);
     const y = Math.floor(base.y);
     try {
-      const npc = dimension.spawnEntity("minecraft:villager", { x, y, z });
+      const npc = dimension.spawnEntity("minecraft:wandering_trader", { x, y, z });
       npc.nameTag = NPC_NAMES[i];
       npc.addTag("og_named_npc");
     } catch (e) {
@@ -198,6 +198,20 @@ function roleFromName(name) {
   if (n.includes("cedric") || n.includes("guild master")) return "guild";
   if (n.includes("elowen") || n.includes("archivist")) return "archivist";
   if (n.includes("nessa") || n.includes("innkeeper")) return "innkeeper";
+  if (n.includes("ari") || n.includes("healer")) return "healer";
+  if (n.includes("kael") || n.includes("ranger")) return "ranger";
+  if (n.includes("sylvi") || n.includes("elf")) return "elf";
+  if (n.includes("thorin") || n.includes("dwarf")) return "dwarf";
+  if (n.includes("zara") || n.includes("desert")) return "guide";
+  if (n.includes("frost") || n.includes("warden")) return "guard";
+  if (n.includes("riven") || n.includes("rogue")) return "ranger";
+  if (n.includes("lyra") || n.includes("mage")) return "mage";
+  if (n.includes("orin") || n.includes("beast")) return "ranger";
+  if (n.includes("vexa") || n.includes("enchanter")) return "mage";
+  if (n.includes("iris") || n.includes("royal")) return "guild";
+  if (n.includes("mako") || n.includes("fisher")) return "farmer";
+  if (n.includes("bela") || n.includes("cook")) return "innkeeper";
+  if (n.includes("rune") || n.includes("treasure")) return "ranger";
   return "generic";
 }
 
@@ -213,7 +227,7 @@ if (chatSignal && typeof chatSignal.subscribe === "function") {
     const message = String(ev.message ?? "").trim();
     if (!message) return;
     const nearby = player.dimension.getEntities({
-      type: "minecraft:villager",
+      type: "minecraft:wandering_trader",
       location: player.location,
       maxDistance: RADIUS
     });
@@ -235,7 +249,7 @@ if (chatSignal && typeof chatSignal.subscribe === "function") {
 
 world.afterEvents.entityDie.subscribe((ev) => {
   const entity = ev.deadEntity;
-  if (entity.typeId !== "minecraft:villager") return;
+  if (entity.typeId !== "minecraft:wandering_trader") return;
   const name = String(entity.nameTag ?? "");
   if (!name) return;
   try {
@@ -265,6 +279,11 @@ const npcGreetings = {
   guild: "The Adventurers Guild is open. Ask about quests, contracts, or your rank.",
   archivist: "The archive holds fragments of the old kingdoms. Ask about the Seven Seals.",
   innkeeper: "Welcome to the inn. Travellers always have news to share.",
+  healer: "I help travellers recover. Ask the Guild about safe routes and supplies.",
+  ranger: "I scout the roads and wild places. Keep your map close, adventurer.",
+  elf: "The old forests remember the first kingdoms. Walk gently beneath their boughs.",
+  dwarf: "Stone, steel and patience make lasting work. The mountain halls hold old secrets.",
+  mage: "Magic follows knowledge and discipline. The Seven Seals are tied to ancient powers.",
   generic: "Hello, adventurer. I am part of the people of Valoria. Ask me about this kingdom."
 };
 
@@ -272,7 +291,7 @@ const interactSignal = world.afterEvents.playerInteractWithEntity;
 if (interactSignal && typeof interactSignal.subscribe === "function") {
   interactSignal.subscribe((ev) => {
     const npc = ev.target;
-    if (!npc || npc.typeId !== "minecraft:villager" || !npc.hasTag("og_named_npc")) return;
+    if (!npc || npc.typeId !== "minecraft:wandering_trader" || !npc.hasTag("og_named_npc")) return;
     const player = ev.player;
     const key = player.id + ":" + npc.id;
     const now = Date.now();
