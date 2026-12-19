@@ -5,7 +5,6 @@ summon villager ~8 ~ ~ "Elowen the Archivist"
 summon villager ~10 ~ ~ "Doran the Blacksmith"
 summon villager ~12 ~ ~ "Pip the Merchant"
 summon villager ~14 ~ ~ "Nessa the Innkeeper"
-tellraw @s {"rawtext":[{"text":"§aSeven village NPCs spawned. Villagers use their built-in idle, walking and working animations."}]}
 summon villager ~16 ~ ~ "Ari the Healer"
 summon villager ~18 ~ ~ "Kael the Ranger"
 summon villager ~20 ~ ~ "Sylvi the Elf Scout"
