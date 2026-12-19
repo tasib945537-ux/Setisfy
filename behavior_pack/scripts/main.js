@@ -251,3 +251,37 @@ system.runInterval(() => {
     objective("og_runtime").setScore("$runtime_version", 1);
   } catch {}
 }, 1200);
+
+
+// NPC interaction layer: villagers keep Minecraft's native navigation/idle AI,
+// while this layer adds role-aware dialogue and lightweight per-player cooldowns.
+const npcInteractionCooldown = new Map();
+const npcGreetings = {
+  guide: "Welcome, adventurer. Ask me about the roads, quests, or the Seven Seals.",
+  guard: "Halt a moment. The settlement is safe, but keep watch beyond the roads.",
+  farmer: "Good day! The fields need tending. Have you visited the farm?",
+  blacksmith: "Welcome to the smithy. Ask me about crafting, gear, or materials.",
+  merchant: "Welcome! Ask me about trade, supplies, or the caravan.",
+  guild: "The Adventurers Guild is open. Ask about quests, contracts, or your rank.",
+  archivist: "The archive holds fragments of the old kingdoms. Ask about the Seven Seals.",
+  innkeeper: "Welcome to the inn. Travellers always have news to share.",
+  generic: "Hello, adventurer. I am part of the people of Valoria. Ask me about this kingdom."
+};
+
+const interactSignal = world.afterEvents.playerInteractWithEntity;
+if (interactSignal && typeof interactSignal.subscribe === "function") {
+  interactSignal.subscribe((ev) => {
+    const npc = ev.target;
+    if (!npc || npc.typeId !== "minecraft:villager" || !npc.hasTag("og_named_npc")) return;
+    const player = ev.player;
+    const key = player.id + ":" + npc.id;
+    const now = Date.now();
+    if ((npcInteractionCooldown.get(key) ?? 0) > now) return;
+    npcInteractionCooldown.set(key, now + 1800);
+    const role = roleFromName(npc.nameTag ?? "");
+    const greeting = npcGreetings[role] ?? npcGreetings.generic;
+    system.runTimeout(() => {
+      try { player.sendMessage("§e" + (npc.nameTag || "Villager") + "§r: " + greeting); } catch {}
+    }, 1);
+  });
+}
