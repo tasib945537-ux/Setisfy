@@ -1,0 +1,6 @@
+execute unless score @s og_class matches 3 run tellraw @s {"rawtext":[{"text":"§cThis skill belongs to another class."}]}
+execute if score @s og_class matches 3 if score @s og_level matches ..4 run tellraw @s {"rawtext":[{"text":"§cRequired level: 5."}]}
+execute if score @s og_class matches 3 if score @s og_level matches 5.. if score @s og_sp matches ..0 run tellraw @s {"rawtext":[{"text":"§cYou need 1 Skill Point."}]}
+execute if score @s og_class matches 3 if score @s og_level matches 5.. if score @s og_sp matches 1.. unless score @s og_magemana matches 1 run scoreboard players remove @s og_sp 1
+execute if score @s og_class matches 3 if score @s og_level matches 5.. if score @s og_sp matches 0.. unless score @s og_magemana matches 1 run scoreboard players set @s og_magemana 1
+execute if score @s og_magemana matches 1 run tellraw @s {"rawtext":[{"text":"§aMana Flow unlocked! Cast: /function og/skills/cast/mage_mana"}]}
