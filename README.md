@@ -5,7 +5,9 @@ Solo-friendly Minecraft Bedrock 1.21.x RPG starter source, designed to stay ligh
 ## Latest runtime milestone (in progress)
 
 The Behavior Pack now includes a Script API entry point:
-- First player join attempts to run profile setup, starter-village setup, NPC spawning and the opening menu automatically.
+- First player join attempts to initialize profile data, build the starter village and a bounded randomized Valoria district (guild hall, inn, smithy, roads, farm plots and varied houses), spawn the initial NPC cast and open the RPG menu automatically.
+- A kingdom/capital-labelled sidebar is created as `VALORIA | ASTERHOLD`; a visible kingdom name marker is placed beside the district.
+- The district randomizer is bounded and lightweight, but its exact layout has not yet been runtime-tested on Android.
 - Nearby named villagers can receive name-addressed chat messages; the player's normal chat is not cancelled.
 - NPC replies are local rule/template responses, not an external AI service.
 - A lightweight named-NPC death ledger is started.
@@ -17,7 +19,7 @@ Important: the Bedrock chat-send event is documented as pre-release. The chat li
 - The old mcfunction dialogue system remains available.
 - NPC responses are limited scripted templates, not open-ended AI or true long-term personal memory.
 - NPC daily work schedules, autonomous task completion, faction politics, royal court simulation, successors, and reliable permanent-death persistence are not complete.
-- Seeded random town/kingdom generation and the seven fully built capitals are not complete.
+- A saved-seed, fully reproducible world generator and the seven fully built capitals are not complete; the current starter district uses a bounded random layout.
 - The current world build workflow packages a world with packs attached, but a fresh build is still required after these runtime changes.
 
 ## Existing progression
