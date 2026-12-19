@@ -1,2 +1,3 @@
-execute if entity @s[hasitem={item=wheat,quantity=16..}] run function og/quests/reward_field_supplies
-execute unless entity @s[hasitem={item=wheat,quantity=16..}] run tellraw @s {"rawtext":[{"text":"§cYou need 16 wheat to complete this quest. Bring the supplies to the Guild Board."}]}
+execute if score @s og_sidequest matches 1 if entity @s[hasitem={item=wheat,quantity=16..}] run function og/quests/reward_field_supplies
+execute unless score @s og_sidequest matches 1 run tellraw @s {"rawtext":[{"text":"§cAccept Field Supplies from the Guild Board first."}]}
+execute if score @s og_sidequest matches 1 unless entity @s[hasitem={item=wheat,quantity=16..}] run tellraw @s {"rawtext":[{"text":"§cYou need 16 Wheat. Return to Mira when you have it."}]}
