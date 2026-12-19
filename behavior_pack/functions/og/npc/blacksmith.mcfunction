@@ -1,0 +1,1 @@
+tellraw @s {"rawtext":[{"text":"§6[BRAM — BLACKSMITH]\n§f"Steel remembers every strike. Bring me iron and coal, and I may teach you a craft worthy of a legend."\n§eHint: the Legendary Blacksmith class is hidden behind a rare discovery."}]}
