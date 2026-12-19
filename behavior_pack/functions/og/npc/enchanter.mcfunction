@@ -1,0 +1,1 @@
+tellraw @s {"rawtext":[{"text":"§5Vexa: Enchantments are only as useful as the gear beneath them. Prepare before upgrading.\n§7[Vexa the Enchanter] §fDialogue is a lightweight starter interaction. More quest branches can be added here."}]}
