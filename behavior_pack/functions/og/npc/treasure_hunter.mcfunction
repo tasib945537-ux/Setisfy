@@ -1,0 +1,1 @@
+tellraw @s {"rawtext":[{"text":"§6Rune: Old ruins hide stories and rewards. Explore carefully and mark the way home.\n§7[Rune the Treasure Hunter] §fDialogue is a lightweight starter interaction. More quest branches can be added here."}]}
