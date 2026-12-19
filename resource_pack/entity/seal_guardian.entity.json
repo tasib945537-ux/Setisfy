@@ -18,6 +18,20 @@
       "spawn_egg": {
         "base_color": "#34204D",
         "overlay_color": "#D6A8FF"
+      },
+      "animations": {
+        "idle": "animation.seal_guardian.idle",
+        "attack": "animation.seal_guardian.attack"
+      },
+      "scripts": {
+        "animate": [
+          {
+            "idle": "query.is_alive"
+          },
+          {
+            "attack": "query.is_attacking"
+          }
+        ]
       }
     }
   }
