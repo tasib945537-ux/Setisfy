@@ -1,0 +1,3 @@
+execute if score @s og_quest matches 4 run scoreboard players set @s og_quest 5
+execute if score @s og_quest matches 5 run tellraw @s {"rawtext":[{"text":"§6✦ EPISODE 03 — THE BLACKSMITH'S OATH ✦\n§eDoran finds a cracked seal hidden in an old weapon.\n§aOBJECTIVE: Bring 4 Iron Ingots to Doran.\n§dREWARD: 120 XP • 50 Gold • 1 Skill Point"}]}
+execute unless score @s og_quest matches 5 run tellraw @s {"rawtext":[{"text":"§cComplete Episode 02 first."}]}
