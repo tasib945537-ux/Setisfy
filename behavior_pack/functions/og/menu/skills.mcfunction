@@ -1,0 +1,1 @@
+tellraw @s {"rawtext":[{"text":"§6SKILL DEMONSTRATIONS\n§b/function og/skills/swift_step §7Speed burst\n§b/function og/skills/ember_burst §7Ember particles\n§b/function og/skills/guardian_aura §7Defensive aura\n§b/function og/skills/forest_sense §7Night vision"}]}
