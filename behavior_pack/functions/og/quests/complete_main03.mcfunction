@@ -1,0 +1,3 @@
+execute if score @s og_quest matches 5 if entity @s[hasitem={item=iron_ingot,quantity=4..}] run function og/quests/reward_main03
+execute unless score @s og_quest matches 5 run tellraw @s {"rawtext":[{"text":"§cEpisode 03 is not active."}]}
+execute if score @s og_quest matches 5 unless entity @s[hasitem={item=iron_ingot,quantity=4..}] run tellraw @s {"rawtext":[{"text":"§cBring 4 Iron Ingots to Doran."}]}
