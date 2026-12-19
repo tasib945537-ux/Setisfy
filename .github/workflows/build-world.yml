@@ -24,6 +24,23 @@ jobs:
               data=json.loads(pathlib.Path(path).read_text())
               assert data["format_version"] == 2
               assert data["header"]["uuid"]
+          # Parse every tracked JSON asset before packaging.
+          for root in ["behavior_pack", "resource_pack"]:
+              for path in pathlib.Path(root).rglob("*.json"):
+                  json.loads(path.read_text())
+          # Verify custom item atlas paths and client-entity texture paths.
+          atlas=json.loads(pathlib.Path("resource_pack/textures/item_texture.json").read_text())
+          for entry in atlas.get("texture_data", {}).values():
+              texture=entry.get("textures")
+              if isinstance(texture, str):
+                  texture_path=pathlib.Path("resource_pack")/(texture + ".png")
+                  assert texture_path.is_file(), f"Missing item texture: {texture_path}"
+          for path in pathlib.Path("resource_pack/entity").glob("*.entity.json"):
+              data=json.loads(path.read_text())
+              textures=data["minecraft:client_entity"]["description"].get("textures", {})
+              for texture in textures.values():
+                  texture_path=pathlib.Path("resource_pack")/(texture + ".png")
+                  assert texture_path.is_file(), f"Missing entity texture: {texture_path}"
           PY
           node --input-type=module --check < behavior_pack/scripts/main.js
       - name: Download official Bedrock Dedicated Server
