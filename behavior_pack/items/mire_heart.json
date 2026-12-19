@@ -1,0 +1,7 @@
+{
+  "format_version":"1.21.0",
+  "minecraft:item":{
+    "description":{"identifier":"og:mire_heart","menu_category":{"category":"items"}},
+    "components":{"minecraft:icon":"mire_heart","minecraft:max_stack_size":16,"minecraft:display_name":{"value":"Mire Heart"}}
+  }
+}
