@@ -13,6 +13,8 @@ Solo-friendly Minecraft Bedrock 1.21.x RPG starter source, designed to stay ligh
    - `/function og/setup/spawn_npcs`
    - `/function og/menu/main`
 
+The profile installer preserves existing player stats if run again.
+
 ## Player menu
 - `/function og/menu/main`
 - `/function og/status`
@@ -31,9 +33,9 @@ Choose one:
 
 Higher rarities are intended to be earned through progression and discoveries, not freely selected from the starter menu.
 
-## Guild and party team
-Each player runs `/function og/setup/install` once to initialize their RPG profile.
-- Create/join the world Adventurers Guild: `/function og/guild/create`
+## Guild and Party team
+This milestone has one shared world Adventurers Guild and one Party at a time.
+- Create the first Guild / join the existing Guild: `/function og/guild/create`
 - Invite the nearest player within 8 blocks: `/function og/guild/invite`
 - Accept a Guild invitation: `/function og/guild/accept`
 - Leave the Guild: `/function og/guild/leave`
@@ -42,10 +44,10 @@ Each player runs `/function og/setup/install` once to initialize their RPG profi
 - Create a Party: `/function og/team/create`
 - Party leader invites nearest player: `/function og/team/invite`
 - Accept a Party invitation: `/function og/team/accept`
-- Leave the Party: `/function og/team/leave`
+- Leave the Party (leader leaving disbands it): `/function og/team/leave`
 - View online Party size: `/function og/team/status`
 
-This milestone supports one shared world Guild bank and one lightweight Party at a time. Party membership is a tag-based group; it does not yet provide shared inventory, party teleport, or automatic XP splitting. Use multiplayer testing before relying on it.
+Guild rank 3 = Founder; rank 1 = Member. Party membership is a tag-based group; it does not yet provide shared inventory, party teleport, or automatic XP splitting. Use multiplayer testing before relying on it.
 
 ## NPC dialogue
 The village setup spawns 22 named villagers. Talk scripts are manually triggered with:
