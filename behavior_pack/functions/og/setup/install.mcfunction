@@ -13,6 +13,8 @@ scoreboard objectives add og_guild_member dummy GuildMember
 scoreboard objectives add og_guild_rank dummy GuildRank
 scoreboard objectives add og_guild dummy GuildBank
 scoreboard objectives add og_party dummy Party
+scoreboard objectives add og_skilltemp dummy SkillPurchaseTemp
+execute unless score @s og_skilltemp matches 0.. run scoreboard players set @s og_skilltemp 0
 scoreboard objectives add og_warriorpower dummy SkillNode
 scoreboard objectives add og_warriorguard dummy SkillNode
 scoreboard objectives add og_archershot dummy SkillNode
