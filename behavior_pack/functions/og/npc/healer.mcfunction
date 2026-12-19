@@ -1,0 +1,1 @@
+tellraw @s {"rawtext":[{"text":"§dAri: The road ahead is hard. Keep food and supplies ready, and help travelers who need support.\n§7[Ari the Healer] §fDialogue is a lightweight starter interaction. More quest branches can be added here."}]}
