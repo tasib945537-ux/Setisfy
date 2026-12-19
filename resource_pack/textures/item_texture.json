@@ -1,14 +1,30 @@
 {
-  "resource_pack_name":"satisfy",
-  "texture_name":"atlas.items",
-  "texture_data":{
-    "ember_edge":{"textures":"textures/items/iron_sword"},
-    "frostfang":{"textures":"textures/items/diamond_sword"},
-    "dragon_slayer":{"textures":"textures/items/netherite_sword"},
-    "seal_shard":{"textures":"textures/items/amethyst_shard"},
-    "guild_medal":{"textures":"textures/items/gold_nugget"},
-    "warden_core":{"textures":"textures/items/heart_of_the_sea"},
-    "dragon_scale":{"textures":"textures/items/phantom_membrane"},
-    "mire_heart":{"textures":"textures/items/slimeball"}
+  "resource_pack_name": "satisfy",
+  "texture_name": "atlas.items",
+  "texture_data": {
+    "ember_edge": {
+      "textures": "textures/items/ember_edge"
+    },
+    "frostfang": {
+      "textures": "textures/items/frostfang"
+    },
+    "dragon_slayer": {
+      "textures": "textures/items/dragon_slayer"
+    },
+    "seal_shard": {
+      "textures": "textures/items/seal_shard"
+    },
+    "guild_medal": {
+      "textures": "textures/items/guild_medal"
+    },
+    "warden_core": {
+      "textures": "textures/items/warden_core"
+    },
+    "dragon_scale": {
+      "textures": "textures/items/dragon_scale"
+    },
+    "mire_heart": {
+      "textures": "textures/items/mire_heart"
+    }
   }
 }
