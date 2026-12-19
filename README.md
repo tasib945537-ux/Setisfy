@@ -42,3 +42,18 @@ This milestone has one shared world Adventurers Guild and one Party at a time. T
 - [AUTO_WORLD_RUNTIME.md](AUTO_WORLD_RUNTIME.md) — target design for automatic startup, local NPC chat, low-RAM routines, identity/death, seeded structures, and test requirements.
 
 The intended deliverable is a ready-to-import .mcworld that opens without player setup commands. This remains in progress; do not treat the current source archive or previous world artifact as the finished automatic world.
+
+
+## Original pixel-art textures (latest source update)
+
+The Resource Pack now contains original 32x32 item icons for Ember Edge, Frostfang, Dragon Slayer, Seal Shard, Guild Medal, Warden Core, Dragon Scale and Mire Heart. The item atlas maps each custom item identifier to its own texture file. Four original 64x64 boss skin textures are also included for Seal Guardian, Frost Warden, Ash Drake and Mire Behemoth, and their client-entity definitions point to those files.
+
+These are first-pass pixel-art skins. Boss geometry is still based on the current humanoid/zombie-style client geometry rather than bespoke animated dragon/behemoth models. Only the Seal Guardian currently has a dedicated animation file. No Minecraft client runtime test or world build has been run for this update.
+
+## Source review notes
+
+- The repository currently contains 154 tracked files across behavior/resource packs, scripts, functions, docs and workflows.
+- All checked behavior entity, item, loot-table, recipe and animation JSON files parsed successfully during source review.
+- The Script API chat listener remains dependent on the pre-release chat-send event and needs an in-game check on the target Bedrock version.
+- Level/XP progression is not yet a complete automatic loop; some quests award XP, but an automatic XP threshold/level-up and Skill Point award system still needs implementation.
+- Class skill nodes currently provide basic status-effect casts, not custom projectile attacks, cooldown UI or bespoke combat animations.
