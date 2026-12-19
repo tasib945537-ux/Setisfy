@@ -1,0 +1,1 @@
+tellraw @s {"rawtext":[{"text":"§6[QUEST BOARD]§r\n§eMain: First Steps — speak with Rowan, then visit Bram.\n§aSide: Field Supplies — bring 16 wheat to Mira.\n§bExplore: Find the old stone marker beyond the village."}]}
