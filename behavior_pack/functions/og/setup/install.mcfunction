@@ -3,6 +3,8 @@ scoreboard objectives add og_xp dummy XP
 scoreboard objectives add og_gold dummy Gold
 scoreboard objectives add og_sp dummy SkillPoints
 scoreboard objectives add og_class dummy Class
+scoreboard objectives add og_job dummy Profession
+scoreboard objectives add og_rank dummy AdventurerRank
 scoreboard objectives add og_quest dummy Quest
 scoreboard objectives add og_sidequest dummy SideQuest
 scoreboard objectives add og_rep dummy Reputation
@@ -17,6 +19,8 @@ execute unless score @s og_xp matches 0.. run scoreboard players set @s og_xp 0
 execute unless score @s og_gold matches 0.. run scoreboard players set @s og_gold 50
 execute unless score @s og_sp matches 0.. run scoreboard players set @s og_sp 0
 execute unless score @s og_class matches 0.. run scoreboard players set @s og_class 0
+execute unless score @s og_job matches 0.. run scoreboard players set @s og_job 0
+execute unless score @s og_rank matches 0.. run scoreboard players set @s og_rank 0
 execute unless score @s og_quest matches 0.. run scoreboard players set @s og_quest 0
 execute unless score @s og_rep matches 0.. run scoreboard players set @s og_rep 0
 execute unless score @s og_guild_member matches 0.. run scoreboard players set @s og_guild_member 0
