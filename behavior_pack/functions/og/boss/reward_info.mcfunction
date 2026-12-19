@@ -1,0 +1,1 @@
+tellraw @s {"rawtext":[{"text":"§dBOSS REWARDS§r\n§7Seal Shard: rare relic from the Guardian.\n§eGuild Medals, diamonds and emeralds may also drop."}]}
