@@ -1,0 +1,1 @@
+tellraw @s {"rawtext":[{"text":"§dLyra: Knowledge is power. Study your skills before facing a stronger enemy.\n§7[Lyra the Mage] §fDialogue is a lightweight starter interaction. More quest branches can be added here."}]}
