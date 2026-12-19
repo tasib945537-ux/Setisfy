@@ -3,7 +3,7 @@
   "minecraft:client_entity":{"description":{
     "identifier":"og:ash_drake",
     "materials":{"default":"entity_alphatest"},
-    "textures":{"default":"textures/entity/piglin/piglin"},
+    "textures":{"default":"textures/entity/ash_drake"},
     "geometry":{"default":"geometry.humanoid"},
     "render_controllers":["controller.render.default"],
     "spawn_egg":{"base_color":"#7A281A","overlay_color":"#FF9B38"}
