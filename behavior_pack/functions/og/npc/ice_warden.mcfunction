@@ -1,0 +1,1 @@
+tellraw @s {"rawtext":[{"text":"§bFrost: Cold regions test preparation. Bring warm shelter, food and strong equipment.\n§7[Frost the Ice Warden] §fDialogue is a lightweight starter interaction. More quest branches can be added here."}]}
