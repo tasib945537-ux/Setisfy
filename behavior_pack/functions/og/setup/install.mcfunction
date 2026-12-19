@@ -6,6 +6,8 @@ scoreboard objectives add og_class dummy Class
 scoreboard objectives add og_quest dummy Quest
 scoreboard objectives add og_sidequest dummy SideQuest
 scoreboard objectives add og_rep dummy Reputation
+scoreboard objectives add og_gear dummy GearTier
+execute unless score @s og_gear matches 0.. run scoreboard players set @s og_gear 0
 scoreboard objectives add og_guild_member dummy GuildMember
 scoreboard objectives add og_guild_rank dummy GuildRank
 scoreboard objectives add og_guild dummy GuildBank
