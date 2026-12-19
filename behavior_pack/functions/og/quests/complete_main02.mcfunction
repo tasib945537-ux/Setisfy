@@ -1,0 +1,3 @@
+execute if score @s og_quest matches 3 if entity @s[hasitem={item=rotten_flesh,quantity=8..}] run function og/quests/reward_main02
+execute unless score @s og_quest matches 3 run tellraw @s {"rawtext":[{"text":"§cThis episode is not active."}]}
+execute if score @s og_quest matches 3 unless entity @s[hasitem={item=rotten_flesh,quantity=8..}] run tellraw @s {"rawtext":[{"text":"§cCollect 8 Rotten Flesh and return to Cedric."}]}
