@@ -1,0 +1,1 @@
+tellraw @s {"rawtext":[{"text":"§6Thorin: Good gear begins with good materials. Mine carefully and bring your ores to a smith.\n§7[Thorin the Dwarf] §fDialogue is a lightweight starter interaction. More quest branches can be added here."}]}
