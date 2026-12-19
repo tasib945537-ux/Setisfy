@@ -1,0 +1,3 @@
+execute if score @s og_quest matches 2 run scoreboard players set @s og_quest 3
+execute if score @s og_quest matches 3 run tellraw @s {"rawtext":[{"text":"§6✦ EPISODE 02 — THE BROKEN CARAVAN ✦\n§eA wounded courier reaches Valoria. The western road is silent.\n§aOBJECTIVE: Bring 8 Rotten Flesh to Cedric.\n§dREWARD: 80 XP • 35 Gold • 8 Reputation"}]}
+execute unless score @s og_quest matches 3 run tellraw @s {"rawtext":[{"text":"§cComplete the previous story episode first."}]}
