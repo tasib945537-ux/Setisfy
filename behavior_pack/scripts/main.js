@@ -74,7 +74,7 @@ function buildStarterDistrict(player) {
     board.nameTag="§6VALORIA KINGDOM §f| §eASTERHOLD";
     board.addTag("og_kingdom_board");
   } catch {}
-  run(player,"scoreboard objectives add og_status dummy §6SATISFY STATUS");
+  run(player,"scoreboard objectives add og_status dummy §6VALORIA | ASTERHOLD");
   run(player,"scoreboard players set §eKingdom og_status 7");
   run(player,"scoreboard players set §eCapital og_status 1");
   run(player,"scoreboard players set §eGuild og_status 1");
