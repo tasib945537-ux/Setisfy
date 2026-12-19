@@ -9,14 +9,14 @@ scoreboard objectives add og_guild_member dummy GuildMember
 scoreboard objectives add og_guild_rank dummy GuildRank
 scoreboard objectives add og_guild dummy GuildBank
 scoreboard objectives add og_party dummy Party
-scoreboard players set @s og_level 1
-scoreboard players set @s og_xp 0
-scoreboard players set @s og_gold 50
-scoreboard players set @s og_sp 0
-scoreboard players set @s og_class 0
-scoreboard players set @s og_quest 0
-scoreboard players set @s og_rep 0
-scoreboard players set @s og_guild_member 0
-scoreboard players set @s og_guild_rank 0
+execute unless score @s og_level matches 1.. run scoreboard players set @s og_level 1
+execute unless score @s og_xp matches 0.. run scoreboard players set @s og_xp 0
+execute unless score @s og_gold matches 0.. run scoreboard players set @s og_gold 50
+execute unless score @s og_sp matches 0.. run scoreboard players set @s og_sp 0
+execute unless score @s og_class matches 0.. run scoreboard players set @s og_class 0
+execute unless score @s og_quest matches 0.. run scoreboard players set @s og_quest 0
+execute unless score @s og_rep matches 0.. run scoreboard players set @s og_rep 0
+execute unless score @s og_guild_member matches 0.. run scoreboard players set @s og_guild_member 0
+execute unless score @s og_guild_rank matches 0.. run scoreboard players set @s og_guild_rank 0
 execute unless score $og_guild_bank og_guild matches 0.. run scoreboard players set $og_guild_bank og_guild 0
-tellraw @s {"rawtext":[{"text":"§6SATISFY PROFILE CREATED!§r\n§eLevel 1 Adventurer | 50 Gold\n§7Use /function og/menu/main"}]}
+tellraw @s {"rawtext":[{"text":"§6SATISFY PROFILE READY!§r\n§eExisting level, XP, Gold and Guild data are preserved.\n§7Use /function og/menu/main"}]}
