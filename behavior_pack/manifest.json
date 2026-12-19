@@ -1,5 +1,30 @@
 {
   "format_version": 2,
-  "header": {"name":"OVERGEARED - WORLD OF SATISFY BP","description":"Solo RPG starter behavior pack for Bedrock 1.21.x","uuid":"2d5c1a2b-2bcb-4a83-9f0a-7a4c1f0b1001","version":[1,0,0],"min_engine_version":[1,21,0]},
-  "modules": [{"type":"data","uuid":"2d5c1a2b-2bcb-4a83-9f0a-7a4c1f0b1002","version":[1,0,0]}]
+  "header": {
+    "name": "OVERGEARED - WORLD OF SATISFY BP",
+    "description": "Automatic solo RPG world runtime for Bedrock 1.21.x",
+    "uuid": "2d5c1a2b-2bcb-4a83-9f0a-7a4c1f0b1001",
+    "version": [1, 1, 0],
+    "min_engine_version": [1, 21, 0]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "2d5c1a2b-2bcb-4a83-9f0a-7a4c1f0b1002",
+      "version": [1, 1, 0]
+    },
+    {
+      "type": "script",
+      "language": "javascript",
+      "uuid": "2d5c1a2b-2bcb-4a83-9f0a-7a4c1f0b1003",
+      "version": [1, 1, 0],
+      "entry": "scripts/main.js"
+    }
+  ],
+  "dependencies": [
+    {
+      "module_name": "@minecraft/server",
+      "version": "1.17.0"
+    }
+  ]
 }
