@@ -2,57 +2,43 @@
 
 Solo-friendly Minecraft Bedrock 1.21.x RPG starter source, designed to stay lightweight on lower-RAM Android phones.
 
-## Current build — setup still required
+## Latest runtime milestone (in progress)
 
-The current source milestone is not yet command-free. Until the automatic bootstrap milestone is implemented and tested, setup still requires:
-1. Import the Behavior Pack and Resource Pack.
-2. Create a new Bedrock 1.21.x world and activate both packs.
-3. Run:
-   - `/function og/setup/install`
-   - `/function og/setup/starter_village`
-   - `/function og/setup/spawn_npcs`
-   - `/function og/menu/main`
+The Behavior Pack now includes a Script API entry point:
+- First player join attempts to run profile setup, starter-village setup, NPC spawning and the opening menu automatically.
+- Nearby named villagers can receive name-addressed chat messages; the player's normal chat is not cancelled.
+- NPC replies are local rule/template responses, not an external AI service.
+- A lightweight named-NPC death ledger is started.
 
-The profile installer preserves existing player stats if run again.
+Important: the Bedrock chat-send event is documented as pre-release. The chat listener is guarded so the pack can still load if that event is unavailable, but name-addressed NPC chat must be verified in the target Bedrock 1.21.x runtime. The script and world have not yet been tested inside the Android game.
 
-## Current player menu and progression
+## What still needs work
 
-- `/function og/menu/main`
-- `/function og/status`
-- `/function og/menu/classes`
-- `/function og/menu/quests`
-- `/function og/menu/skills`
-- `/function og/menu/regions`
+- The old mcfunction dialogue system remains available.
+- NPC responses are limited scripted templates, not open-ended AI or true long-term personal memory.
+- NPC daily work schedules, autonomous task completion, faction politics, royal court simulation, successors, and reliable permanent-death persistence are not complete.
+- Seeded random town/kingdom generation and the seven fully built capitals are not complete.
+- The current world build workflow packages a world with packs attached, but a fresh build is still required after these runtime changes.
 
-Starter classes: Warrior, Archer, Mage, Rogue, Cleric. Higher rarities are intended to be earned through progression and discoveries, not freely selected from the starter menu.
+## Existing progression
 
-## Current Guild and Party
+Starter classes: Warrior, Archer, Mage, Rogue, Cleric. Higher class paths and rarity tiers are intended to be earned through progression and discoveries.
 
-This milestone has one shared world Adventurers Guild and one Party at a time.
-- Guild: `og/guild/create`, `og/guild/invite`, `og/guild/accept`, `og/guild/leave`, `og/guild/status`, `og/guild/donate`
-- Party: `og/team/create`, `og/team/invite`, `og/team/accept`, `og/team/leave`, `og/team/status`
+Existing quest functions include:
+- og/quests/accept_main01
+- og/quests/complete_main01
+- og/quests/accept_field_supplies
+- og/quests/complete_field_supplies
 
-These are lightweight scoreboard/tag systems. Shared inventory, party teleport, and automatic XP splitting are not implemented yet.
+Field Supplies requires 16 wheat and checks the requirement before consuming items and granting rewards.
 
-## Current NPCs and quests
+## Guild and Party
 
-The starter village setup spawns 22 named villagers. Their dialogue scripts are manually triggered in this build; name-addressed natural chat, autonomous NPC jobs, permanent death persistence, and full NPC memory are not implemented yet.
+This milestone has one shared world Adventurers Guild and one Party at a time. These are lightweight scoreboard/tag systems. Shared inventory, party teleport, and automatic XP splitting are not implemented yet.
 
-Current quest functions include:
-- `og/quests/accept_main01`
-- `og/quests/complete_main01`
-- `og/quests/accept_field_supplies`
-- `og/quests/complete_field_supplies`
-
-Field Supplies requires 16 wheat. The reward function checks that requirement before consuming items and granting rewards.
-
-## World design and next milestone
+## World design
 
 - [WORLD_BIBLE.md](WORLD_BIBLE.md) — Seven Realms, capitals, original campaign, classes, and lore.
-- [AUTO_WORLD_RUNTIME.md](AUTO_WORLD_RUNTIME.md) — command-free first-load bootstrap, name-addressed NPC chat, local scripted NPC routines/tasks, persistent identity and permanent death, seeded random structures, and runtime test requirements.
+- [AUTO_WORLD_RUNTIME.md](AUTO_WORLD_RUNTIME.md) — target design for automatic startup, local NPC chat, low-RAM routines, identity/death, seeded structures, and test requirements.
 
-The target experience is a ready-to-import `.mcworld`: open it and play, with no setup commands. This is a target, not a feature already shipped. The current build still requires the commands above.
-
-## Honest limitations
-
-The current source is a Behavior Pack and Resource Pack starter, not a fully realized anime-style RPG. Villagers use vanilla animations; generated kingdom terrain, autonomous NPC life simulation, natural NPC chat, permanent death tracking, custom anime character rigs, advanced boss behavior, and full automatic quest progression still need implementation and Bedrock 1.21.x runtime testing. A valid ZIP or `.mcworld` archive alone does not prove gameplay works.
+The intended deliverable is a ready-to-import .mcworld that opens without player setup commands. This remains in progress; do not treat the current source archive or previous world artifact as the finished automatic world.
