@@ -13,11 +13,13 @@ Solo-friendly Minecraft Bedrock 1.21.x RPG starter source, designed to stay ligh
    - `/function og/setup/spawn_npcs`
    - `/function og/menu/main`
 
-## Main menu
+## Player menu
 - `/function og/menu/main`
 - `/function og/status`
 - `/function og/menu/classes`
 - `/function og/menu/quests`
+- `/function og/menu/skills`
+- `/function og/menu/regions`
 
 ## Starter classes
 Choose one:
@@ -27,7 +29,23 @@ Choose one:
 - `/function og/classes/rogue`
 - `/function og/classes/cleric`
 
-Higher rarities (Rare, Epic, Unique, Legendary and Mythic) are intended to be earned through progression, discoveries and major challenges, not freely selected from the starter menu.
+Higher rarities are intended to be earned through progression and discoveries, not freely selected from the starter menu.
+
+## Guild and party team
+Each player runs `/function og/setup/install` once to initialize their RPG profile.
+- Create/join the world Adventurers Guild: `/function og/guild/create`
+- Invite the nearest player within 8 blocks: `/function og/guild/invite`
+- Accept a Guild invitation: `/function og/guild/accept`
+- Leave the Guild: `/function og/guild/leave`
+- View Guild rank and shared bank: `/function og/guild/status`
+- Donate 10 Gold to the shared Guild Bank: `/function og/guild/donate`
+- Create a Party: `/function og/team/create`
+- Party leader invites nearest player: `/function og/team/invite`
+- Accept a Party invitation: `/function og/team/accept`
+- Leave the Party: `/function og/team/leave`
+- View online Party size: `/function og/team/status`
+
+This milestone supports one shared world Guild bank and one lightweight Party at a time. Party membership is a tag-based group; it does not yet provide shared inventory, party teleport, or automatic XP splitting. Use multiplayer testing before relying on it.
 
 ## NPC dialogue
 The village setup spawns 22 named villagers. Talk scripts are manually triggered with:
@@ -45,8 +63,5 @@ Use `/function og/regions/valoria`, `desert`, `frozen`, `forest`, `dwarven`, `de
 
 Field Supplies requires 16 wheat. The reward function checks that requirement before consuming items and granting rewards.
 
-## Animation and performance
-Villagers, animals and the golem use Minecraft's built-in movement, idle and profession animations. Vanilla entities keep this milestone lightweight for lower-RAM phones.
-
 ## Honest limitations
-This repository contains Behavior Pack and Resource Pack source, not a ready-to-import `.mcworld`. A real `.mcworld` requires a valid Bedrock LevelDB world save. NPC dialogue is manually triggered through functions; click-to-talk UI, custom anime-style rigs, bespoke animation controllers, generated kingdom terrain, advanced boss AI, dungeons and fully automatic quest progression are not implemented yet. Test in a new world before using an existing save.
+This repository contains Behavior Pack and Resource Pack source, not a ready-to-import `.mcworld`. Villagers use vanilla animations; dialogue is manually triggered, and custom anime rigs, generated kingdom terrain, advanced boss AI, dungeons and fully automatic quest progression are not implemented yet. The Party/Guild features are lightweight scoreboard/tag systems and need Bedrock multiplayer runtime testing.
