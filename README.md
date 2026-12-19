@@ -65,5 +65,8 @@ Use `/function og/regions/valoria`, `desert`, `frozen`, `forest`, `dwarven`, `de
 
 Field Supplies requires 16 wheat. The reward function checks that requirement before consuming items and granting rewards.
 
+## World expansion design
+See [`WORLD_BIBLE.md`](WORLD_BIBLE.md) for the anime-inspired Seven Realms setting, capital/settlement structure plan, main story arcs, class paths, and the design for persistent NPC identities, schedules, relationships, memories, quests, and permanent death. These are design specifications; they are not all implemented in the current Bedrock build yet.
+
 ## Honest limitations
 This repository contains Behavior Pack and Resource Pack source, not a ready-to-import `.mcworld`. Villagers use vanilla animations; dialogue is manually triggered, and custom anime rigs, generated kingdom terrain, advanced boss AI, dungeons and fully automatic quest progression are not implemented yet. The Party/Guild features are lightweight scoreboard/tag systems and need Bedrock multiplayer runtime testing.
