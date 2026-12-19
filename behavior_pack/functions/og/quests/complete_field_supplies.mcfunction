@@ -1,5 +1,2 @@
-clear @s wheat 0 16
-scoreboard players add @s og_gold 20
-scoreboard players add @s og_xp 35
-scoreboard players set @s og_quest 3
-tellraw @s {"rawtext":[{"text":"§aQuest complete! +35 XP, +20 Gold."}]}
+execute if entity @s[hasitem={item=wheat,quantity=16..}] run function og/quests/reward_field_supplies
+execute unless entity @s[hasitem={item=wheat,quantity=16..}] run tellraw @s {"rawtext":[{"text":"§cYou need 16 wheat to complete this quest. Bring the supplies to the Guild Board."}]}
