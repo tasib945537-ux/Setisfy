@@ -14,6 +14,76 @@ const NPC_NAMES = [
   "Bela the Cook", "Rune the Treasure Hunter"
 ];
 
+
+function seededRandom(seed) {
+  let state = seed >>> 0;
+  return () => {
+    state = (state * 1664525 + 1013904223) >>> 0;
+    return state / 4294967296;
+  };
+}
+
+function run(player, command) {
+  try { player.runCommand(command); return true; }
+  catch (e) { player.sendMessage("§c[SATISFY] Build step skipped: " + command.split(" ").slice(0, 3).join(" ")); return false; }
+}
+
+function buildHouse(player, x, y, z, style, size) {
+  const h = Math.max(4, size);
+  const half = style === "stone" ? 4 : 3;
+  const x1=x-half, x2=x+half, z1=z-half, z2=z+half, roof=y+h;
+  const wall = style === "stone" ? "stone_bricks" : style === "sand" ? "sandstone" : style === "spruce" ? "spruce_planks" : "oak_planks";
+  const roofBlock = style === "sand" ? "cut_sandstone" : style === "spruce" ? "spruce_planks" : style === "stone" ? "stone_bricks" : "oak_planks";
+  run(player, `fill ${x1} ${y} ${z1} ${x2} ${y} ${z2} ${wall}`);
+  run(player, `fill ${x1} ${y+1} ${z1} ${x2} ${roof-1} ${z1} ${wall}`);
+  run(player, `fill ${x1} ${y+1} ${z2} ${x2} ${roof-1} ${z2} ${wall}`);
+  run(player, `fill ${x1} ${y+1} ${z1} ${x1} ${roof-1} ${z2} ${wall}`);
+  run(player, `fill ${x2} ${y+1} ${z1} ${x2} ${roof-1} ${z2} ${wall}`);
+  run(player, `fill ${x1-1} ${roof} ${z1-1} ${x2+1} ${roof} ${z2+1} ${roofBlock}`);
+  run(player, `fill ${x-1} ${y+1} ${z1} ${x+1} ${y+2} ${z1} air`);
+  run(player, `setblock ${x} ${y+1} ${z1} air`);
+  run(player, `setblock ${x} ${y+2} ${z1} air`);
+  run(player, `setblock ${x-2} ${y+1} ${z1} glass_pane`);
+  run(player, `setblock ${x+2} ${y+1} ${z1} glass_pane`);
+  run(player, `setblock ${x} ${y+1} ${z} crafting_table`);
+}
+
+function buildStarterDistrict(player) {
+  const p=player.location, x=Math.floor(p.x), y=Math.floor(p.y), z=Math.floor(p.z);
+  const seed=(Math.abs(x*73856093 ^ z*19349663 ^ Math.floor(Date.now()/1000)) >>> 0) || 20261219;
+  const rand=seededRandom(seed);
+  // A compact, bounded district: guild hall, inn, smithy, market and four varied homes.
+  run(player, `fill ${x-18} ${y-1} ${z-18} ${x+18} ${y-1} ${z+18} grass_block`);
+  run(player, `fill ${x-2} ${y} ${z-18} ${x+2} ${y} ${z+18} dirt_path`);
+  run(player, `fill ${x-18} ${y} ${z-2} ${x+18} ${y} ${z+2} dirt_path`);
+  buildHouse(player,x,y,z-11,"stone",6); // Guild Hall
+  buildHouse(player,x-11,y,z,"spruce",5); // Inn
+  buildHouse(player,x+11,y,z,"stone",5); // Smithy
+  const palettes=["oak","spruce","stone","sand"];
+  for(let i=0;i<4;i++){
+    const dx=(rand()<0.5?-1:1)*(7+Math.floor(rand()*7));
+    const dz=(rand()<0.5?-1:1)*(7+Math.floor(rand()*7));
+    buildHouse(player,x+dx,y,z+dz,palettes[Math.floor(rand()*palettes.length)],4+Math.floor(rand()*2));
+  }
+  run(player, `fill ${x-5} ${y} ${z+8} ${x+5} ${y} ${z+13} farmland`);
+  run(player, `fill ${x-5} ${y+1} ${z+8} ${x+5} ${y+1} ${z+13} air`);
+  run(player, `setblock ${x} ${y} ${z+7} water`);
+  // Kingdom name board and a compact live status sidebar.
+  try {
+    const board=player.dimension.spawnEntity("minecraft:armor_stand",{x:x+1,y:y+1,z:z-16});
+    board.nameTag="§6VALORIA KINGDOM §f| §eASTERHOLD";
+    board.addTag("og_kingdom_board");
+  } catch {}
+  run(player,"scoreboard objectives add og_status dummy §6SATISFY STATUS");
+  run(player,"scoreboard players set §eKingdom og_status 7");
+  run(player,"scoreboard players set §eCapital og_status 1");
+  run(player,"scoreboard players set §eGuild og_status 1");
+  run(player,"scoreboard players set §eRealms og_status 7");
+  run(player,"scoreboard objectives setdisplay sidebar og_status");
+  run(player,"time set day");
+  player.sendMessage("§6[VALORIA]§r §eAsterhold Outskirts§r generated. Guild Hall, Inn, Smithy, Market road, farms and randomized homes are ready.");
+}
+
 function spawnRandomNpcs(player) {
   const dimension = player.dimension;
   const base = player.location;
@@ -52,10 +122,11 @@ function bootstrap(player) {
   try {
     player.runCommand("function og/setup/install");
     player.runCommand("function og/setup/starter_village");
+    buildStarterDistrict(player);
     spawnRandomNpcs(player);
     player.runCommand("function og/menu/main");
     markBootstrapped();
-    player.sendMessage("§6[ SATISFY ]§r World setup completed automatically. Talk to nearby NPCs by name in chat.");
+    player.sendMessage("§6[ SATISFY ]§r World setup completed automatically. No setup commands needed. Talk to nearby NPCs by name in chat.");
   } catch (e) {
     player.sendMessage("§c[SATISFY] Automatic setup hit an error. Please report this message: " + String(e));
   } finally {
