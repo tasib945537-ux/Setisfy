@@ -1,0 +1,90 @@
+name: Build SATISFY Playable World
+on:
+  workflow_dispatch:
+    inputs:
+      accept_eula:
+        description: "I have read and agree to the Minecraft EULA"
+        required: true
+        type: boolean
+        default: false
+permissions:
+  contents: read
+  actions: write
+jobs:
+  build-world:
+    if: ${{ inputs.accept_eula == true }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download official Bedrock Dedicated Server
+        run: |
+          curl -fL --retry 3 "https://www.minecraft.net/bedrockdedicatedserver/bin-linux/bedrock-server-1.21.132.1.zip" -o bds.zip
+          mkdir bds
+          unzip -q bds.zip -d bds
+          chmod +x bds/bedrock_server
+      - name: Generate a fresh SATISFY world
+        run: |
+          cd bds
+          cat > server.properties <<'EOF'
+          server-name=OVERGEARED WORLD OF SATISFY
+          gamemode=survival
+          force-gamemode=true
+          difficulty=normal
+          allow-cheats=true
+          max-players=1
+          online-mode=true
+          allow-list=false
+          server-port=19132
+          server-portv6=19133
+          enable-lan-visibility=false
+          view-distance=6
+          tick-distance=4
+          player-idle-timeout=30
+          max-threads=4
+          level-name=SATISFY
+          level-seed=
+          level-type=DEFAULT
+          default-player-permission-level=operator
+          texturepack-required=false
+          EOF
+          # Start the official server long enough to create and flush its LevelDB world.
+          (sleep 35; echo stop) | timeout 100s ./bedrock_server || test $? -eq 124
+          test -d worlds/SATISFY/db
+          test -f worlds/SATISFY/level.dat
+      - name: Attach SATISFY packs to the world
+        run: |
+          mkdir -p bds/worlds/SATISFY/behavior_packs bds/worlds/SATISFY/resource_packs
+          cp -R behavior_pack bds/worlds/SATISFY/behavior_packs/overgeared_satisfy
+          cp -R resource_pack bds/worlds/SATISFY/resource_packs/overgeared_satisfy
+          python - <<'PY'
+          import json, pathlib
+          world = pathlib.Path("bds/worlds/SATISFY")
+          bp = json.loads(pathlib.Path("behavior_pack/manifest.json").read_text())
+          rp = json.loads(pathlib.Path("resource_pack/manifest.json").read_text())
+          def header_id(m): return m["header"]["uuid"]
+          def header_version(m): return m["header"]["version"]
+          (world / "world_behavior_packs.json").write_text(json.dumps([{"pack_id":header_id(bp),"version":header_version(bp)}],indent=2))
+          (world / "world_resource_packs.json").write_text(json.dumps([{"pack_id":header_id(rp),"version":header_version(rp)}],indent=2))
+          PY
+      - name: Package and validate .mcworld
+        run: |
+          python - <<'PY'
+          import pathlib, zipfile
+          root = pathlib.Path("bds/worlds/SATISFY")
+          assert (root/"db").is_dir()
+          assert (root/"level.dat").is_file()
+          assert (root/"world_behavior_packs.json").is_file()
+          out = pathlib.Path("OVERGEARED-WORLD-OF-SATISFY.mcworld")
+          with zipfile.ZipFile(out,"w",zipfile.ZIP_DEFLATED) as z:
+              for f in root.rglob("*"):
+                  if f.is_file():
+                      z.write(f, f.relative_to(root).as_posix())
+          with zipfile.ZipFile(out) as z:
+              names=set(z.namelist())
+              assert "level.dat" in names and any(n.startswith("db/") for n in names)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: OVERGEARED-WORLD-OF-SATISFY
+          path: OVERGEARED-WORLD-OF-SATISFY.mcworld
+          if-no-files-found: error
