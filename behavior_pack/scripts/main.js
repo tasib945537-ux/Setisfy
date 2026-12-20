@@ -294,6 +294,10 @@ if (chatSignal && typeof chatSignal.subscribe === "function") {
     const player = ev.sender;
     const message = String(ev.message ?? "").trim();
     if (!message) return;
+    if (message.toLowerCase() === "satisfy realms") {
+      queueRealmBuild(player);
+      return;
+    }
     const nearby = player.dimension.getEntities({
       type: "minecraft:wandering_trader",
       location: player.location,
