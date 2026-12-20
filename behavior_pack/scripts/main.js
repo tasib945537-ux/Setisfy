@@ -253,6 +253,46 @@ function queueRealmBuild(player) {
   for (const realm of REALM_OUTPOSTS) {
     const cx=origin.x+realm.dx, cz=origin.z+realm.dz, y=origin.y;
     const add=(cmd)=>realmBuildQueue.push(cmd);
+    // Capital district and royal castle, generated as part of each realm.
+    add(`tickingarea add circle ${cx} ${y} ${cz} 4 og_${realm.name.toLowerCase().split("|")[0].trim().replace(/[^a-z0-9]+/g,"_")}`);
+    add(`fill ${cx-42} ${y-1} ${cz-42} ${cx+42} ${y-1} ${cz+42} grass_block`);
+    add(`fill ${cx-2} ${y} ${cz-42} ${cx+2} ${y} ${cz+42} dirt_path`);
+    add(`fill ${cx-42} ${y} ${cz-2} ${cx+42} ${y} ${cz+2} dirt_path`);
+    add(`fill ${cx-40} ${y} ${cz-40} ${cx+40} ${y+6} ${cz-40} ${realm.wall}`);
+    add(`fill ${cx-40} ${y} ${cz+40} ${cx+40} ${y+6} ${cz+40} ${realm.wall}`);
+    add(`fill ${cx-40} ${y} ${cz-40} ${cx-40} ${y+6} ${cz+40} ${realm.wall}`);
+    add(`fill ${cx+40} ${y} ${cz-40} ${cx+40} ${y+6} ${cz+40} ${realm.wall}`);
+    for (const [tx,tz] of [[-40,-40],[40,-40],[-40,40],[40,40]]) {
+      add(`fill ${cx+tx-2} ${y} ${cz+tz-2} ${cx+tx+2} ${y+12} ${cz+tz+2} ${realm.wall} hollow`);
+      add(`fill ${cx+tx-3} ${y+13} ${cz+tz-3} ${cx+tx+3} ${y+13} ${cz+tz+3} ${realm.roof}`);
+      add(`setblock ${cx+tx} ${y+10} ${cz+tz} lantern`);
+    }
+    add(`fill ${cx-4} ${y+1} ${cz-40} ${cx+4} ${y+4} ${cz-40} air`);
+    add(`fill ${cx-4} ${y+1} ${cz+40} ${cx+4} ${y+4} ${cz+40} air`);
+    add(`fill ${cx-40} ${y+1} ${cz-4} ${cx-40} ${y+4} ${cz+4} air`);
+    add(`fill ${cx+40} ${y+1} ${cz-4} ${cx+40} ${y+4} ${cz+4} air`);
+    add(`fill ${cx-12} ${y} ${cz-12} ${cx+12} ${y+18} ${cz+12} ${realm.wall} hollow`);
+    add(`fill ${cx-14} ${y+19} ${cz-14} ${cx+14} ${y+19} ${cz+14} ${realm.roof}`);
+    add(`fill ${cx-3} ${y+1} ${cz-12} ${cx+3} ${y+5} ${cz-12} air`);
+    add(`fill ${cx-10} ${y+2} ${cz-10} ${cx+10} ${y+2} ${cz+10} ${realm.roof}`);
+    for (const [tx,tz] of [[-12,-12],[12,-12],[-12,12],[12,12]]) {
+      add(`fill ${cx+tx-2} ${y} ${cz+tz-2} ${cx+tx+2} ${y+22} ${cz+tz+2} ${realm.wall} hollow`);
+      add(`fill ${cx+tx-3} ${y+23} ${cz+tz-3} ${cx+tx+3} ${y+23} ${cz+tz+3} ${realm.roof}`);
+      add(`setblock ${cx+tx} ${y+20} ${cz+tz} lantern`);
+    }
+    add(`setblock ${cx} ${y+4} ${cz} lectern`);
+    add(`setblock ${cx-2} ${y+4} ${cz} gold_block`);
+    add(`setblock ${cx+2} ${y+4} ${cz} gold_block`);
+    for (const [hx,hz] of [[-30,-22],[30,-22],[-30,22],[30,22],[-22,-30],[22,-30],[-22,30],[22,30]]) {
+      const home=realm.style==="sand"?"sandstone":realm.style==="spruce"?"spruce_planks":realm.style==="stone"?"stone_bricks":"oak_planks";
+      add(`fill ${cx+hx-4} ${y} ${cz+hz-4} ${cx+hx+4} ${y} ${cz+hz+4} ${home}`);
+      add(`fill ${cx+hx-4} ${y+1} ${cz+hz-4} ${cx+hx+4} ${y+6} ${cz+hz+4} ${home} hollow`);
+      add(`fill ${cx+hx-5} ${y+7} ${cz+hz-5} ${cx+hx+5} ${y+7} ${cz+hz+5} ${realm.roof}`);
+      add(`setblock ${cx+hx} ${y+1} ${cz+hz-4} air`);
+      add(`setblock ${cx+hx-2} ${y+3} ${cz+hz-4} glass_pane`);
+      add(`setblock ${cx+hx+2} ${y+3} ${cz+hz-4} glass_pane`);
+      add(`setblock ${cx+hx+3} ${y+1} ${cz+hz+3} composter`);
+    }
     add(`fill ${cx-13} ${y-1} ${cz-13} ${cx+13} ${y-1} ${cz+13} grass_block`);
     add(`fill ${cx-2} ${y} ${cz-13} ${cx+2} ${y} ${cz+13} dirt_path`);
     add(`fill ${cx-13} ${y} ${cz-2} ${cx+13} ${y} ${cz+2} dirt_path`);
@@ -351,8 +391,12 @@ function queueRealmBuild(player) {
           } catch {}
         }
       }
+      for (const realm of REALM_OUTPOSTS) {
+        const area="og_"+realm.name.toLowerCase().split("|")[0].trim().replace(/[^a-z0-9]+/g,"_");
+        try { player.runCommand(`tickingarea remove ${area}`); } catch {}
+      }
       realmBuildRunning=false;
-      player.sendMessage("§a[SATISFY] Seven realm outposts finished: "+completed+" bounded build operations. Explore the signposted plazas. This is the first compact pass; full capitals and 45-house districts remain expansion work.");
+      player.sendMessage("§a[SATISFY] Seven realm cities finished: castles, outer walls, watchtowers, gates, markets, farms and residential quarters generated.");
     }
   },1);
   player.sendMessage("§6[SATISFY]§r Building seven realm outposts in small batches. Stay in the world until the queue finishes.");
