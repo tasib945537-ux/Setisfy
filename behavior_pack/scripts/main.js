@@ -127,7 +127,13 @@ function bootstrap(player) {
     spawnRandomNpcs(player);
     player.runCommand("function og/menu/main");
     markBootstrapped();
-    player.sendMessage("§6[ SATISFY ]§r World setup completed automatically. No setup commands needed. Talk to nearby NPCs by name in chat.");
+    player.sendMessage("§6[ SATISFY ]§r Starter settlement and NPCs are ready. Seven-realm expansion will begin automatically in small batches.");
+    // Start the seven-realm expansion automatically after the starter area settles.
+    // The queue is throttled to four commands per tick to reduce device load.
+    system.runTimeout(() => {
+      try { queueRealmBuild(player); }
+      catch (error) { player.sendMessage("§c[SATISFY] Realm auto-build could not start: " + String(error)); }
+    }, 40);
   } catch (e) {
     player.sendMessage("§c[SATISFY] Automatic setup hit an error. Please report this message: " + String(e));
   } finally {
