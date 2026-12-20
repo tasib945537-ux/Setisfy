@@ -25,6 +25,36 @@
     },
     "mire_heart": {
       "textures": "textures/items/mire_heart"
+    },
+    "satisfy_gold_coin": {
+      "textures": "textures/items/satisfy_gold_coin"
+    },
+    "satisfy_silver_coin": {
+      "textures": "textures/items/satisfy_silver_coin"
+    },
+    "satisfy_bronze_coin": {
+      "textures": "textures/items/satisfy_bronze_coin"
+    },
+    "satisfy_gem_blue": {
+      "textures": "textures/items/satisfy_gem_blue"
+    },
+    "satisfy_gem_green": {
+      "textures": "textures/items/satisfy_gem_green"
+    },
+    "satisfy_gem_red": {
+      "textures": "textures/items/satisfy_gem_red"
+    },
+    "satisfy_key_blue": {
+      "textures": "textures/items/satisfy_key_blue"
+    },
+    "satisfy_apple": {
+      "textures": "textures/items/satisfy_apple"
+    },
+    "satisfy_bread": {
+      "textures": "textures/items/satisfy_bread"
+    },
+    "satisfy_treasure_chest": {
+      "textures": "textures/items/satisfy_treasure_chest"
     }
   }
 }
