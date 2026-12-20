@@ -277,6 +277,39 @@ function queueRealmBuild(player) {
       add(`setblock ${x+1} ${y+2} ${z-2} glass_pane`);
     }
     add(`setblock ${cx} ${y+1} ${cz-12} lodestone`);
+    // A recognizable civic core: raised keep, gatehouse, market stalls,
+    // crop plots, wells and a ring road. Kept compact for mobile devices.
+    add(`fill ${cx-5} ${y} ${cz-5} ${cx+5} ${y+8} ${cz+5} ${realm.wall} hollow`);
+    add(`fill ${cx-7} ${y+9} ${cz-7} ${cx+7} ${y+9} ${cz+7} ${realm.roof}`);
+    add(`fill ${cx-2} ${y+1} ${cz-5} ${cx+2} ${y+3} ${cz-5} air`);
+    add(`fill ${cx-1} ${y+1} ${cz-6} ${cx+1} ${y+2} ${cz-6} air`);
+    add(`setblock ${cx-4} ${y+2} ${cz-4} lantern`);
+    add(`setblock ${cx+4} ${y+2} ${cz-4} lantern`);
+    add(`setblock ${cx-4} ${y+2} ${cz+4} lantern`);
+    add(`setblock ${cx+4} ${y+2} ${cz+4} lantern`);
+    // Market square with four stalls and storage.
+    for (const [mx,mz,mat] of [[-9,0,"oak_planks"],[9,0,"spruce_planks"],[0,9,"oak_planks"],[0,-9,"spruce_planks"]]) {
+      add(`fill ${cx+mx-2} ${y+1} ${cz+mz-2} ${cx+mx+2} ${y+1} ${cz+mz+2} ${mat}`);
+      add(`fill ${cx+mx-2} ${y+3} ${cz+mz-2} ${cx+mx+2} ${y+3} ${cz+mz+2} ${realm.roof}`);
+      add(`setblock ${cx+mx} ${y+2} ${cz+mz} barrel`);
+    }
+    // Farm, water channel and public well.
+    add(`fill ${cx-12} ${y} ${cz+17} ${cx+12} ${y} ${cz+25} farmland`);
+    add(`fill ${cx-12} ${y+1} ${cz+17} ${cx+12} ${y+1} ${cz+25} air`);
+    add(`fill ${cx-12} ${y} ${cz+20} ${cx+12} ${y} ${cz+20} water`);
+    add(`fill ${cx-2} ${y} ${cz+28} ${cx+2} ${y+2} ${cz+32} ${realm.wall} hollow`);
+    add(`setblock ${cx} ${y+1} ${cz+30} water`);
+    // Four extra homes outside the original plaza, with a small garden lane.
+    for (const [hx,hz] of [[-20,-12],[20,-12],[-20,12],[20,12]]) {
+      const home=realm.style==="sand"?"sandstone":realm.style==="spruce"?"spruce_planks":realm.style==="stone"?"stone_bricks":"oak_planks";
+      add(`fill ${cx+hx-3} ${y} ${cz+hz-3} ${cx+hx+3} ${y} ${cz+hz+3} ${home}`);
+      add(`fill ${cx+hx-3} ${y+1} ${cz+hz-3} ${cx+hx+3} ${y+4} ${cz+hz+3} ${home} hollow`);
+      add(`fill ${cx+hx-4} ${y+5} ${cz+hz-4} ${cx+hx+4} ${y+5} ${cz+hz+4} ${realm.roof}`);
+      add(`setblock ${cx+hx} ${y+1} ${cz+hz-3} air`);
+      add(`setblock ${cx+hx-2} ${y+2} ${cz+hz-3} glass_pane`);
+      add(`setblock ${cx+hx+2} ${y+2} ${cz+hz-3} glass_pane`);
+      add(`setblock ${cx+hx+2} ${y+1} ${cz+hz+2} composter`);
+    }
   }
   realmBuildRunning = true;
   let completed=0;
