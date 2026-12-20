@@ -215,6 +215,74 @@ function roleFromName(name) {
   return "generic";
 }
 
+
+// Seven-realm expansion: player-triggered, bounded build queue.
+// Each realm gets a compact themed outpost; this is a playable starter layout,
+// not the final 45-house-per-realm target. Commands are spread over ticks.
+const REALM_OUTPOSTS = [
+  { name:"VALORIA | ASTERHOLD", style:"oak", wall:"stone_bricks", roof:"stone_bricks", dx:0, dz:88 },
+  { name:"SAHAR | QASR ZAHRA", style:"sand", wall:"sandstone", roof:"cut_sandstone", dx:88, dz:0 },
+  { name:"NIVARIA | FROSTHEIM", style:"spruce", wall:"spruce_planks", roof:"snow_block", dx:0, dz:-88 },
+  { name:"SYLVANDOR | LETHARIEL", style:"oak", wall:"mossy_stone_bricks", roof:"oak_leaves", dx:-88, dz:0 },
+  { name:"KHAZ-MOR | IRONDEEP", style:"stone", wall:"deepslate_bricks", roof:"polished_deepslate", dx:124, dz:88 },
+  { name:"VARKHUL | BLACKSPIRE", style:"stone", wall:"blackstone", roof:"polished_blackstone", dx:-124, dz:88 },
+  { name:"DRAKORIA | WYRMREST", style:"stone", wall:"stone_bricks", roof:"cobblestone", dx:0, dz:160 }
+];
+let realmBuildQueue = [];
+let realmBuildRunning = false;
+
+function queueRealmBuild(player) {
+  if (realmBuildRunning) {
+    player.sendMessage("§e[SATISFY] Realm construction is already running.");
+    return;
+  }
+  const origin = { x:Math.floor(player.location.x), y:Math.floor(player.location.y), z:Math.floor(player.location.z) };
+  realmBuildQueue = [];
+  for (const realm of REALM_OUTPOSTS) {
+    const cx=origin.x+realm.dx, cz=origin.z+realm.dz, y=origin.y;
+    const add=(cmd)=>realmBuildQueue.push(cmd);
+    add(`fill ${cx-13} ${y-1} ${cz-13} ${cx+13} ${y-1} ${cz+13} grass_block`);
+    add(`fill ${cx-2} ${y} ${cz-13} ${cx+2} ${y} ${cz+13} dirt_path`);
+    add(`fill ${cx-13} ${y} ${cz-2} ${cx+13} ${y} ${cz+2} dirt_path`);
+    add(`fill ${cx-14} ${y} ${cz-14} ${cx+14} ${y+3} ${cz-14} ${realm.wall}`);
+    add(`fill ${cx-14} ${y} ${cz+14} ${cx+14} ${y+3} ${cz+14} ${realm.wall}`);
+    add(`fill ${cx-14} ${y} ${cz-14} ${cx-14} ${y+3} ${cz+14} ${realm.wall}`);
+    add(`fill ${cx+14} ${y} ${cz-14} ${cx+14} ${y+3} ${cz+14} ${realm.wall}`);
+    add(`fill ${cx-3} ${y+1} ${cz-3} ${cx+3} ${y+1} ${cz+3} ${realm.roof}`);
+    add(`setblock ${cx} ${y+1} ${cz} lantern`);
+    add(`setblock ${cx-7} ${y+1} ${cz-7} barrel`);
+    add(`setblock ${cx+7} ${y+1} ${cz+7} hay_block`);
+    add(`setblock ${cx-7} ${y+1} ${cz+7} composter`);
+    add(`setblock ${cx+7} ${y+1} ${cz-7} oak_sign`);
+    // Four small, non-overlapping houses around each plaza.
+    for (const [hx,hz] of [[-8,-8],[8,-8],[-8,8],[8,8]]) {
+      const x=cx+hx, z=cz+hz, w=realm.wall;
+      add(`fill ${x-2} ${y} ${z-2} ${x+2} ${y} ${z+2} ${w}`);
+      add(`fill ${x-2} ${y+1} ${z-2} ${x+2} ${y+3} ${z+2} ${realm.style==="sand"?"sandstone":realm.style==="spruce"?"spruce_planks":realm.style==="stone"?"stone_bricks":"oak_planks"} hollow`);
+      add(`fill ${x-3} ${y+4} ${z-3} ${x+3} ${y+4} ${z+3} ${realm.roof}`);
+      add(`setblock ${x} ${y+1} ${z-2} air`);
+      add(`setblock ${x-1} ${y+2} ${z-2} glass_pane`);
+      add(`setblock ${x+1} ${y+2} ${z-2} glass_pane`);
+    }
+    add(`setblock ${cx} ${y+1} ${cz-12} lodestone`);
+  }
+  realmBuildRunning = true;
+  let completed=0;
+  const handle=system.runInterval(()=>{
+    let budget=4;
+    while(budget-->0 && realmBuildQueue.length) {
+      const command=realmBuildQueue.shift();
+      try { player.runCommand(command); completed++; } catch {}
+    }
+    if(!realmBuildQueue.length) {
+      system.clearRun(handle);
+      realmBuildRunning=false;
+      player.sendMessage("§a[SATISFY] Seven realm outposts finished: "+completed+" bounded build operations. Explore the signposted plazas. This is the first compact pass; full capitals and 45-house districts remain expansion work.");
+    }
+  },1);
+  player.sendMessage("§6[SATISFY]§r Building seven realm outposts in small batches. Stay in the world until the queue finishes.");
+}
+
 world.afterEvents.playerSpawn.subscribe((ev) => {
   if (ev.initialSpawn) system.runTimeout(() => bootstrap(ev.player), 20);
 });
