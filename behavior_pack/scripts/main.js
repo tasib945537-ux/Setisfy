@@ -82,16 +82,22 @@ function buildStarterDistrict(player) {
 function spawnRandomNpcs(player) {
   const dimension = player.dimension;
   const base = player.location;
+  const jobs = ["composter","grindstone","lectern","smithing_table","barrel","blast_furnace","cartography_table","brewing_stand"];
+  const beds = ["red_bed","blue_bed","green_bed","yellow_bed"];
   for (let i = 0; i < NPC_NAMES.length; i++) {
-    const angle = Math.random() * Math.PI * 2;
-    const radius = 5 + Math.random() * 13;
+    const angle = (i / NPC_NAMES.length) * Math.PI * 2;
+    const radius = 7 + (i % 4) * 2;
     const x = Math.floor(base.x + Math.cos(angle) * radius);
     const z = Math.floor(base.z + Math.sin(angle) * radius);
     const y = Math.floor(base.y);
     try {
-      const npc = dimension.spawnEntity("minecraft:wandering_trader", { x, y, z });
+      const npc = dimension.spawnEntity("minecraft:villager_v2", { x, y, z });
       npc.nameTag = NPC_NAMES[i];
       npc.addTag("og_named_npc");
+      npc.addTag("og_npc_" + roleFromName(NPC_NAMES[i]));
+      // Job-site and bed props let vanilla villager AI wander, rest and work.
+      try { dimension.runCommand("setblock " + (x+1) + " " + y + " " + z + " " + jobs[i % jobs.length]); } catch {}
+      try { dimension.runCommand("setblock " + (x-1) + " " + y + " " + z + " " + beds[i % beds.length]); } catch {}
     } catch (e) {
       player.sendMessage("§cCould not place " + NPC_NAMES[i] + ". Try a clearer spawn area.");
     }
@@ -283,6 +289,58 @@ function queueRealmBuild(player) {
   player.sendMessage("§6[SATISFY]§r Building seven realm outposts in small batches. Stay in the world until the queue finishes.");
 }
 
+
+// Realm identity markers are placed at each generated outpost. Players receive
+// a persistent actionbar label while inside a realm's marked district.
+function placeRealmMarker(player, realm, x, y, z) {
+  try {
+    const marker=player.dimension.spawnEntity("minecraft:armor_stand",{x:x+0.5,y:y+1,z:z+0.5});
+    marker.nameTag=realm.name;
+    marker.addTag("og_realm_marker");
+    marker.addTag("og_realm_"+realm.name.toLowerCase().split("|")[0].trim());
+  } catch {}
+}
+const realmPresence = new Map();
+system.runInterval(() => {
+  for (const player of world.getPlayers()) {
+    try {
+      const markers=player.dimension.getEntities({type:"minecraft:armor_stand",location:player.location,maxDistance:34,tags:["og_realm_marker"]});
+      if (!markers.length) { 
+        const previous=realmPresence.get(player.id);
+        if (previous) { player.onScreenDisplay.setActionBar("§7Uncharted lands"); realmPresence.delete(player.id); }
+        continue;
+      }
+      let closest=markers[0], best=Infinity;
+      for (const m of markers) {
+        const dx=m.location.x-player.location.x, dy=m.location.y-player.location.y, dz=m.location.z-player.location.z;
+        const d=dx*dx+dy*dy+dz*dz;
+        if(d<best){best=d;closest=m;}
+      }
+      const label=String(closest.nameTag||"Unknown Realm");
+      if(realmPresence.get(player.id)!==label) realmPresence.set(player.id,label);
+      player.onScreenDisplay.setActionBar("§6✦ §e"+label+" §6✦");
+    } catch {}
+  }
+},20);
+
+// Nearby builder villagers complete one small public detail at a time.
+// This is deliberately throttled for low-memory phones; native villagers
+// provide movement, wandering, sleeping and job-site behavior themselves.
+let builderStep=0;
+system.runInterval(() => {
+  for (const player of world.getPlayers()) {
+    let builders=[];
+    try { builders=player.dimension.getEntities({type:"minecraft:villager_v2",location:player.location,maxDistance:22,tags:["og_npc_builder"]}); } catch {}
+    for (const builder of builders.slice(0,1)) {
+      const p=builder.location, x=Math.floor(p.x), y=Math.floor(p.y), z=Math.floor(p.z);
+      const props=["lantern","barrel","composter","flower_pot","oak_fence","hay_block"];
+      const block=props[builderStep % props.length];
+      try { player.runCommand("setblock "+(x+2)+" "+y+" "+(z+2)+" "+block); builderStep++; } catch {}
+      try { builder.nameTag="§a"+String(builder.nameTag||"Town Builder")+" §7(Building)"; } catch {}
+    }
+  }
+},200);
+
 world.afterEvents.playerSpawn.subscribe((ev) => {
   if (ev.initialSpawn) system.runTimeout(() => bootstrap(ev.player), 20);
 });
@@ -299,7 +357,7 @@ if (chatSignal && typeof chatSignal.subscribe === "function") {
       return;
     }
     const nearby = player.dimension.getEntities({
-      type: "minecraft:wandering_trader",
+      type: "minecraft:villager_v2",
       location: player.location,
       maxDistance: RADIUS
     });
@@ -321,7 +379,7 @@ if (chatSignal && typeof chatSignal.subscribe === "function") {
 
 world.afterEvents.entityDie.subscribe((ev) => {
   const entity = ev.deadEntity;
-  if (entity.typeId !== "minecraft:wandering_trader") return;
+  if (entity.typeId !== "minecraft:villager_v2") return;
   const name = String(entity.nameTag ?? "");
   if (!name) return;
   try {
@@ -363,7 +421,7 @@ const interactSignal = world.afterEvents.playerInteractWithEntity;
 if (interactSignal && typeof interactSignal.subscribe === "function") {
   interactSignal.subscribe((ev) => {
     const npc = ev.target;
-    if (!npc || npc.typeId !== "minecraft:wandering_trader" || !npc.hasTag("og_named_npc")) return;
+    if (!npc || npc.typeId !== "minecraft:villager_v2" || !npc.hasTag("og_named_npc")) return;
     const player = ev.player;
     const key = player.id + ":" + npc.id;
     const now = Date.now();
