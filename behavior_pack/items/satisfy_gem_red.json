@@ -1,0 +1,20 @@
+{
+  "format_version": "1.21.0",
+  "minecraft": {
+    "item": {
+      "description": {
+        "identifier": "og:satisfy_gem_red",
+        "menu_category": {
+          "category": "items"
+        }
+      },
+      "components": {
+        "minecraft:display_name": {
+          "value": "Red Gem"
+        },
+        "minecraft:icon": "satisfy_gem_red",
+        "minecraft:max_stack_size": 64
+      }
+    }
+  }
+}
