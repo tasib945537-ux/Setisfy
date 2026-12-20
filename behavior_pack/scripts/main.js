@@ -282,6 +282,17 @@ function queueRealmBuild(player) {
     }
     if(!realmBuildQueue.length) {
       system.clearRun(handle);
+      for (const realm of REALM_OUTPOSTS) {
+        const rx=origin.x+realm.dx, rz=origin.z+realm.dz, ry=origin.y;
+        try {
+          const marker=player.dimension.spawnEntity("minecraft:armor_stand",{x:rx+0.5,y:ry+1,z:rz+0.5});
+          marker.nameTag=realm.name; marker.addTag("og_realm_marker");
+        } catch {}
+        try {
+          const builder=player.dimension.spawnEntity("minecraft:villager_v2",{x:rx+10,y:ry+1,z:rz+10});
+          builder.nameTag="§aRealm Builder"; builder.addTag("og_named_npc"); builder.addTag("og_npc_builder");
+        } catch {}
+      }
       realmBuildRunning=false;
       player.sendMessage("§a[SATISFY] Seven realm outposts finished: "+completed+" bounded build operations. Explore the signposted plazas. This is the first compact pass; full capitals and 45-house districts remain expansion work.");
     }
