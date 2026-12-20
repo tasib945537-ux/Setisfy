@@ -284,14 +284,33 @@ function queueRealmBuild(player) {
       system.clearRun(handle);
       for (const realm of REALM_OUTPOSTS) {
         const rx=origin.x+realm.dx, rz=origin.z+realm.dz, ry=origin.y;
+        const realmKey=realm.name.toLowerCase().replace(/[^a-z0-9]+/g,"_").replace(/^_|_$/g,"");
+        const markerTag="og_realm_"+realmKey;
+        let marker;
         try {
-          const marker=player.dimension.spawnEntity("minecraft:armor_stand",{x:rx+0.5,y:ry+1,z:rz+0.5});
-          marker.nameTag=realm.name; marker.addTag("og_realm_marker");
+          marker=player.dimension.getEntities({type:"minecraft:armor_stand",location:{x:rx,y:ry+1,z:rz},maxDistance:8,tags:["og_realm_marker",markerTag]})[0];
         } catch {}
+        if (!marker) {
+          try {
+            marker=player.dimension.spawnEntity("minecraft:armor_stand",{x:rx+0.5,y:ry+1,z:rz+0.5});
+            marker.nameTag=realm.name;
+            marker.addTag("og_realm_marker");
+            marker.addTag(markerTag);
+          } catch {}
+        }
+        let builderExists=false;
         try {
-          const builder=player.dimension.spawnEntity("minecraft:villager_v2",{x:rx+10,y:ry+1,z:rz+10});
-          builder.nameTag="§aRealm Builder"; builder.addTag("og_named_npc"); builder.addTag("og_npc_builder");
+          builderExists=player.dimension.getEntities({type:"minecraft:villager_v2",location:{x:rx+10,y:ry+1,z:rz+10},maxDistance:8,tags:["og_npc_builder",markerTag]}).length>0;
         } catch {}
+        if (!builderExists) {
+          try {
+            const builder=player.dimension.spawnEntity("minecraft:villager_v2",{x:rx+10,y:ry+1,z:rz+10});
+            builder.nameTag="§aRealm Builder";
+            builder.addTag("og_named_npc");
+            builder.addTag("og_npc_builder");
+            builder.addTag(markerTag);
+          } catch {}
+        }
       }
       realmBuildRunning=false;
       player.sendMessage("§a[SATISFY] Seven realm outposts finished: "+completed+" bounded build operations. Explore the signposted plazas. This is the first compact pass; full capitals and 45-house districts remain expansion work.");
@@ -334,20 +353,49 @@ system.runInterval(() => {
   }
 },20);
 
-// Nearby builder villagers complete one small public detail at a time.
-// This is deliberately throttled for low-memory phones; native villagers
-// provide movement, wandering, sleeping and job-site behavior themselves.
-let builderStep=0;
+// Realm builders complete a tiny, fixed public-work blueprint near their
+// own realm marker. One block is placed per work interval; the marker tag
+// prevents repeating a finished job. Native villager AI handles movement,
+// beds and work-site routines. This is bounded scripted work, not player-level AI.
+const builderProgress = new Map();
+const BUILDER_BLUEPRINT = [
+  [0,0,0,"oak_planks"], [0,1,0,"oak_fence"], [0,2,0,"lantern"],
+  [1,0,0,"oak_planks"], [-1,0,0,"oak_planks"], [0,0,1,"oak_planks"],
+  [0,0,-1,"oak_planks"], [1,1,0,"oak_fence"], [-1,1,0,"oak_fence"]
+];
 system.runInterval(() => {
   for (const player of world.getPlayers()) {
     let builders=[];
-    try { builders=player.dimension.getEntities({type:"minecraft:villager_v2",location:player.location,maxDistance:22,tags:["og_npc_builder"]}); } catch {}
+    try { builders=player.dimension.getEntities({type:"minecraft:villager_v2",location:player.location,maxDistance:28,tags:["og_npc_builder"]}); } catch {}
     for (const builder of builders.slice(0,1)) {
-      const p=builder.location, x=Math.floor(p.x), y=Math.floor(p.y), z=Math.floor(p.z);
-      const props=["lantern","barrel","composter","flower_pot","oak_fence","hay_block"];
-      const block=props[builderStep % props.length];
-      try { player.runCommand("setblock "+(x+2)+" "+y+" "+(z+2)+" "+block); builderStep++; } catch {}
-      try { builder.nameTag="§a"+String(builder.nameTag||"Town Builder")+" §7(Building)"; } catch {}
+      let markers=[];
+      try { markers=player.dimension.getEntities({type:"minecraft:armor_stand",location:builder.location,maxDistance:34,tags:["og_realm_marker"]}); } catch {}
+      if (!markers.length) continue;
+      let marker=markers[0], best=Infinity;
+      for (const candidate of markers) {
+        const dx=candidate.location.x-builder.location.x, dz=candidate.location.z-builder.location.z;
+        const d=dx*dx+dz*dz;
+        if(d<best){best=d;marker=candidate;}
+      }
+      if (marker.hasTag("og_builder_done")) continue;
+      const key=String(marker.id);
+      const step=builderProgress.get(key) ?? 0;
+      const task=BUILDER_BLUEPRINT[step];
+      if (!task) { try { marker.addTag("og_builder_done"); } catch {} builderProgress.delete(key); continue; }
+      const x=Math.floor(marker.location.x)+5+task[0];
+      const y=Math.floor(marker.location.y)-1+task[1];
+      const z=Math.floor(marker.location.z)+5+task[2];
+      try {
+        const block=player.dimension.getBlock({x,y,z});
+        if (block && (block.isAir || block.typeId===task[3])) block.setType(task[3]);
+        builderProgress.set(key,step+1);
+        if (step+1>=BUILDER_BLUEPRINT.length) {
+          try { marker.addTag("og_builder_done"); } catch {}
+          builderProgress.delete(key);
+          player.sendMessage("§a[SATISFY] A realm builder finished a small public lantern stand.");
+        }
+      } catch {}
+      break;
     }
   }
 },200);
