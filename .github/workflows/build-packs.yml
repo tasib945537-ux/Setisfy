@@ -11,10 +11,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Install asset validation dependency
+        run: python -m pip install --disable-pip-version-check Pillow
       - name: Download CC0 non-combat inventory textures
-        run: |
-          python -m pip install --disable-pip-version-check Pillow
-          python scripts/download_item_textures.py
+        run: python scripts/download_item_textures.py
+      - name: Validate source JSON and references
+        run: python scripts/validate_pack.py
       - name: Validate manifests and package add-ons
         run: |
           python - <<'PY'
