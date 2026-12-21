@@ -105,7 +105,7 @@ jobs:
       - name: Package and validate .mcworld
         run: |
           python - <<'PY'
-          import pathlib, zipfile
+          import json, pathlib, zipfile
           root = pathlib.Path("bds/worlds/SATISFY")
           assert (root/"db").is_dir()
           assert (root/"level.dat").is_file()
