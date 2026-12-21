@@ -79,29 +79,49 @@ function buildStarterDistrict(player) {
   player.sendMessage("§6[VALORIA]§r §eAsterhold Outskirts§r generated. Guild Hall, Inn, Smithy, Market road, farms and randomized homes are ready.");
 }
 
+function findNpcSpawnSpot(dimension, x, baseY, z) {
+  // Search a small vertical range for solid ground with two clear blocks above.
+  for (let y = baseY + 8; y >= baseY - 12; y--) {
+    try {
+      const floor = dimension.getBlock({ x, y: y - 1, z });
+      const feet = dimension.getBlock({ x, y, z });
+      const head = dimension.getBlock({ x, y: y + 1, z });
+      if (!floor || !feet || !head) continue;
+      const floorId = floor.typeId;
+      const safeFloor = !floor.isAir && !floor.isLiquid &&
+        !["minecraft:leaves", "minecraft:leaves2", "minecraft:glass", "minecraft:ice", "minecraft:packed_ice", "minecraft:blue_ice"].includes(floorId);
+      if (safeFloor && feet.isAir && head.isAir) return { x: x + 0.5, y, z: z + 0.5 };
+    } catch {}
+  }
+  return undefined;
+}
+
 function spawnRandomNpcs(player) {
   const dimension = player.dimension;
   const base = player.location;
-  const jobs = ["composter","grindstone","lectern","smithing_table","barrel","blast_furnace","cartography_table","brewing_stand"];
-  const beds = ["red_bed","blue_bed","green_bed","yellow_bed"];
+  const placed = [];
   for (let i = 0; i < NPC_NAMES.length; i++) {
     const angle = (i / NPC_NAMES.length) * Math.PI * 2;
-    const radius = 7 + (i % 4) * 2;
+    const radius = 10 + (i % 4) * 3;
     const x = Math.floor(base.x + Math.cos(angle) * radius);
     const z = Math.floor(base.z + Math.sin(angle) * radius);
-    const y = Math.floor(base.y);
+    const spot = findNpcSpawnSpot(dimension, x, Math.floor(base.y), z);
+    if (!spot) {
+      player.sendMessage("§e[SATISFY] No safe ground found for " + NPC_NAMES[i] + "; skipped instead of spawning inside blocks.");
+      continue;
+    }
     try {
-      const npc = dimension.spawnEntity("minecraft:villager_v2", { x, y, z });
+      const npc = dimension.spawnEntity("minecraft:wandering_trader", spot);
       npc.nameTag = NPC_NAMES[i];
       npc.addTag("og_named_npc");
       npc.addTag("og_npc_" + roleFromName(NPC_NAMES[i]));
-      // Job-site and bed props let vanilla villager AI wander, rest and work.
-      try { dimension.runCommand("setblock " + (x+1) + " " + y + " " + z + " " + jobs[i % jobs.length]); } catch {}
-      try { dimension.runCommand("setblock " + (x-1) + " " + y + " " + z + " " + beds[i % beds.length]); } catch {}
+      // Keep named NPCs as traveller-style characters; do not disguise them as villagers.
+      placed.push(npc);
     } catch (e) {
-      player.sendMessage("§cCould not place " + NPC_NAMES[i] + ". Try a clearer spawn area.");
+      player.sendMessage("§cCould not place " + NPC_NAMES[i] + ": " + String(e));
     }
   }
+  player.sendMessage("§a[SATISFY] " + placed.length + " traveller NPCs placed on checked ground.");
 }
 
 function objective(name) {
@@ -379,11 +399,11 @@ function queueRealmBuild(player) {
         }
         let builderExists=false;
         try {
-          builderExists=player.dimension.getEntities({type:"minecraft:villager_v2",location:{x:rx+10,y:ry+1,z:rz+10},maxDistance:8,tags:["og_npc_builder",markerTag]}).length>0;
+          builderExists=player.dimension.getEntities({type:"minecraft:wandering_trader",location:{x:rx+10,y:ry+1,z:rz+10},maxDistance:8,tags:["og_npc_builder",markerTag]}).length>0;
         } catch {}
         if (!builderExists) {
           try {
-            const builder=player.dimension.spawnEntity("minecraft:villager_v2",{x:rx+10,y:ry+1,z:rz+10});
+            const builder=player.dimension.spawnEntity("minecraft:wandering_trader",{x:rx+10,y:ry+1,z:rz+10});
             builder.nameTag="§aRealm Builder";
             builder.addTag("og_named_npc");
             builder.addTag("og_npc_builder");
@@ -449,7 +469,7 @@ const BUILDER_BLUEPRINT = [
 system.runInterval(() => {
   for (const player of world.getPlayers()) {
     let builders=[];
-    try { builders=player.dimension.getEntities({type:"minecraft:villager_v2",location:player.location,maxDistance:28,tags:["og_npc_builder"]}); } catch {}
+    try { builders=player.dimension.getEntities({type:"minecraft:wandering_trader",location:player.location,maxDistance:28,tags:["og_npc_builder"]}); } catch {}
     for (const builder of builders.slice(0,1)) {
       let markers=[];
       try { markers=player.dimension.getEntities({type:"minecraft:armor_stand",location:builder.location,maxDistance:34,tags:["og_realm_marker"]}); } catch {}
@@ -499,7 +519,7 @@ if (chatSignal && typeof chatSignal.subscribe === "function") {
       return;
     }
     const nearby = player.dimension.getEntities({
-      type: "minecraft:villager_v2",
+      type: "minecraft:wandering_trader",
       location: player.location,
       maxDistance: RADIUS
     });
@@ -521,7 +541,7 @@ if (chatSignal && typeof chatSignal.subscribe === "function") {
 
 world.afterEvents.entityDie.subscribe((ev) => {
   const entity = ev.deadEntity;
-  if (entity.typeId !== "minecraft:villager_v2") return;
+  if (entity.typeId !== "minecraft:wandering_trader") return;
   const name = String(entity.nameTag ?? "");
   if (!name) return;
   try {
@@ -563,7 +583,7 @@ const interactSignal = world.afterEvents.playerInteractWithEntity;
 if (interactSignal && typeof interactSignal.subscribe === "function") {
   interactSignal.subscribe((ev) => {
     const npc = ev.target;
-    if (!npc || npc.typeId !== "minecraft:villager_v2" || !npc.hasTag("og_named_npc")) return;
+    if (!npc || npc.typeId !== "minecraft:wandering_trader" || !npc.hasTag("og_named_npc")) return;
     const player = ev.player;
     const key = player.id + ":" + npc.id;
     const now = Date.now();
