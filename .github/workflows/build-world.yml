@@ -117,7 +117,25 @@ jobs:
                       z.write(f, f.relative_to(root).as_posix())
           with zipfile.ZipFile(out) as z:
               names=set(z.namelist())
-              assert "level.dat" in names and any(n.startswith("db/") for n in names)
+              required = [
+                  "level.dat",
+                  "world_behavior_packs.json",
+                  "world_resource_packs.json",
+                  "behavior_packs/overgeared_satisfy/manifest.json",
+                  "behavior_packs/overgeared_satisfy/scripts/main.js",
+                  "behavior_packs/overgeared_satisfy/functions/og/setup/install.mcfunction",
+                  "behavior_packs/overgeared_satisfy/functions/og/menu/main.mcfunction",
+                  "resource_packs/overgeared_satisfy/manifest.json",
+              ]
+              missing=[name for name in required if name not in names]
+              assert not missing, "World package is missing required runtime files: " + ", ".join(missing)
+              assert any(n.startswith("db/") for n in names), "World database is missing"
+              bp=json.loads(z.read("behavior_packs/overgeared_satisfy/manifest.json"))
+              rp=json.loads(z.read("resource_packs/overgeared_satisfy/manifest.json"))
+              attached_bp=json.loads(z.read("world_behavior_packs.json"))
+              attached_rp=json.loads(z.read("world_resource_packs.json"))
+              assert attached_bp[0]["pack_id"] == bp["header"]["uuid"]
+              assert attached_rp[0]["pack_id"] == rp["header"]["uuid"]
           PY
       - uses: actions/upload-artifact@v4
         with:
