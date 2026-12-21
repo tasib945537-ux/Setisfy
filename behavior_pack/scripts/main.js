@@ -111,7 +111,9 @@ function spawnRandomNpcs(player) {
       continue;
     }
     try {
-      const npc = dimension.spawnEntity("minecraft:wandering_trader", spot);
+      const role = roleFromName(NPC_NAMES[i]);
+      const archetype = role === "elf" ? "og:elf_scout" : role === "innkeeper" ? "og:innkeeper" : role === "guard" ? "og:guard" : role === "mage" ? "og:mage" : (i % 2 === 0 ? "og:guard" : "og:innkeeper");
+      const npc = dimension.spawnEntity(archetype, spot);
       npc.nameTag = NPC_NAMES[i];
       npc.addTag("og_named_npc");
       npc.addTag("og_npc_" + roleFromName(NPC_NAMES[i]));
