@@ -28,6 +28,10 @@ var magic_requested := false
 var interact_requested := false
 var gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
 
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_CLOSE_REQUEST or what == NOTIFICATION_APPLICATION_PAUSED:
+		_save_game()
+
 func _ready() -> void:
 	_build_world()
 	_build_player()
