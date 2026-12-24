@@ -216,7 +216,7 @@ func _physics_process(delta: float) -> void:
 	if player == null:
 		return
 	var input_vector := Input.get_vector("move_left", "move_right", "move_forward", "move_back")
-	touch_move = Vector2(float(touch_right) - float(touch_left), float(touch_back) - float(touch_forward))
+	touch_move = Vector2((1.0 if touch_right else 0.0) - (1.0 if touch_left else 0.0), (1.0 if touch_back else 0.0) - (1.0 if touch_forward else 0.0))
 	input_vector += touch_move
 	input_vector = input_vector.limit_length()
 	var direction := Vector3(input_vector.x, 0, input_vector.y)
@@ -258,6 +258,9 @@ func _cast_magic() -> void:
 	if mana < 15:
 		_show_message("Not enough mana. Rest and prepare another spell.")
 		return
+	if enemy == null or not is_instance_valid(enemy) or player.global_position.distance_to(enemy.global_position) > 9.0:
+		_show_message("No target in range. Move closer to the training slime.")
+		return
 	mana -= 15
 	_damage_enemy(25, "Arcane bolt", 9.0)
 	_save_game()
@@ -267,8 +270,9 @@ func _damage_enemy(damage: int, skill_name: String, range_limit: float) -> void:
 		_show_message("The training area is clear.")
 		return
 	if player.global_position.distance_to(enemy.global_position) <= range_limit:
-		enemy_hp -= damage
-		_show_message("%s! Training Slime HP: %d" % [skill_name, max(enemy_hp, 0)])
+		enemy_hp = max(enemy_hp - damage, 0)
+		_save_game()
+		_show_message("%s! Training Slime HP: %d" % [skill_name, enemy_hp])
 		if enemy_hp <= 0:
 			enemy.queue_free()
 			enemy = null
@@ -311,6 +315,7 @@ func _save_game() -> void:
 	config.set_value("hero", "hp", hp)
 	config.set_value("hero", "mana", mana)
 	config.set_value("world", "enemy_defeated", enemy_defeated)
+	config.set_value("world", "enemy_hp", enemy_hp)
 	if player and is_instance_valid(player):
 		config.set_value("hero", "position", player.global_position)
 	config.save(SAVE_PATH)
@@ -323,6 +328,7 @@ func _load_game() -> void:
 		hp = clampi(int(config.get_value("hero", "hp", 100)), 0, 100)
 		mana = clampi(int(config.get_value("hero", "mana", 60)), 0, 100)
 		enemy_defeated = bool(config.get_value("world", "enemy_defeated", false))
+		enemy_hp = clampi(int(config.get_value("world", "enemy_hp", 45)), 0, 45)
 		var saved_position: Variant = config.get_value("hero", "position", player.global_position)
 		if saved_position is Vector3:
 			player.global_position = saved_position
