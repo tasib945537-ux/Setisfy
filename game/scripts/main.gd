@@ -257,6 +257,10 @@ func _physics_process(delta: float) -> void:
 	else:
 		player.velocity.y = 0
 	player.move_and_slide()
+	if player.global_position.y < -10.0:
+		player.global_position = Vector3(0, 1.0, 5)
+		player.velocity = Vector3.ZERO
+		_show_message("You returned to the safe meadow.")
 	if camera_pivot:
 		camera_pivot.global_position = player.global_position + Vector3(0, 1.45, 0)
 	if Input.is_action_just_pressed("attack") or attack_requested:
@@ -337,19 +341,21 @@ func _save_game() -> void:
 	config.set_value("world", "enemy_hp", enemy_hp)
 	if player and is_instance_valid(player):
 		config.set_value("hero", "position", player.global_position)
-	config.save(SAVE_PATH)
+	var save_error := config.save(SAVE_PATH)
+	if save_error != OK:
+		push_warning("Could not save game data: %s" % error_string(save_error))
 
 func _load_game() -> void:
 	var config := ConfigFile.new()
 	if config.load(SAVE_PATH) == OK:
-		xp = int(config.get_value("hero", "xp", 0))
-		level = int(config.get_value("hero", "level", 1))
+		xp = clampi(int(config.get_value("hero", "xp", 0)), 0, 999999)
+		level = clampi(int(config.get_value("hero", "level", 1)), 1, 1000)
 		hp = clampi(int(config.get_value("hero", "hp", 100)), 0, 100)
 		mana = clampi(int(config.get_value("hero", "mana", 60)), 0, 100)
 		enemy_defeated = bool(config.get_value("world", "enemy_defeated", false))
 		enemy_hp = clampi(int(config.get_value("world", "enemy_hp", 45)), 0, 45)
 		var saved_position: Variant = config.get_value("hero", "position", player.global_position)
-		if saved_position is Vector3:
+		if saved_position is Vector3 and saved_position.is_finite() and absf(saved_position.x) < 10000.0 and absf(saved_position.y) < 10000.0 and absf(saved_position.z) < 10000.0:
 			player.global_position = saved_position
 		if enemy_defeated and enemy and is_instance_valid(enemy):
 			enemy.queue_free()
