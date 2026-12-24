@@ -24,3 +24,12 @@ jobs:
           chmod +x godot-bin/Godot_v4.4.1-stable_linux.x86_64
       - name: Import and parse project
         run: godot-bin/Godot_v4.4.1-stable_linux.x86_64 --headless --editor --path game --quit
+      - name: Run main-scene smoke test
+        shell: bash
+        run: |
+          set -o pipefail
+          godot-bin/Godot_v4.4.1-stable_linux.x86_64 --headless --path game --quit-after 5 2>&1 | tee godot-smoke.log
+          if grep -E "SCRIPT ERROR|Parse Error|ERROR:" godot-smoke.log; then
+            echo "Godot smoke test reported an error."
+            exit 1
+          fi
