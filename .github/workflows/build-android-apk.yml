@@ -69,7 +69,7 @@ jobs:
 
       - name: Install project Android build template
         run: |
-          godot-bin/Godot_v4.4.1-stable_linux.x86_64 --headless --editor --path game --install-android-build-template
+          godot-bin/Godot_v4.4.1-stable_linux.x86_64 --headless --editor --path game --install-android-build-template --quit
           test -f game/android/build/build.gradle || test -f game/android/build.gradle || find game/android -maxdepth 3 -type f | grep -q .
 
       - name: Validate project and smoke-test main scene
