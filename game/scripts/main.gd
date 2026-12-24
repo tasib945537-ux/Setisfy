@@ -14,10 +14,15 @@ var mana := 60
 var xp := 0
 var level := 1
 var enemy_hp := 45
+var enemy_defeated := false
 var message_label: Label
 var stats_label: Label
 var prompt_label: Label
 var touch_move := Vector2.ZERO
+var touch_forward := false
+var touch_back := false
+var touch_left := false
+var touch_right := false
 var attack_requested := false
 var magic_requested := false
 var interact_requested := false
@@ -132,8 +137,8 @@ func _make_actor(name_text: String, color: Color, pos: Vector3, is_player: bool)
 func _build_player() -> void:
 	player = _make_actor("Hero", Color(0.22, 0.55, 0.92), Vector3(0, 1.0, 5), true)
 	camera_pivot = Node3D.new()
-	camera_pivot.position = Vector3(0, 1.45, 0)
-	player.add_child(camera_pivot)
+	camera_pivot.position = player.global_position + Vector3(0, 1.45, 0)
+	add_child(camera_pivot)
 	camera = Camera3D.new()
 	camera.position = Vector3(0, 2.0, 6.2)
 	camera.rotation_degrees = Vector3(-13, 0, 0)
@@ -186,17 +191,17 @@ func _build_hud() -> void:
 	var magic_button := _make_button(layer, "MAGIC", Vector2(-150, -243), Vector2(130, 58))
 	magic_button.pressed.connect(func(): magic_requested = true)
 	var forward := _make_button(layer, "▲", Vector2(24, -185), Vector2(66, 58))
-	forward.button_down.connect(func(): touch_move.y = -1)
-	forward.button_up.connect(func(): touch_move.y = 0)
+	forward.button_down.connect(func(): touch_forward = true)
+	forward.button_up.connect(func(): touch_forward = false)
 	var back := _make_button(layer, "▼", Vector2(24, -55), Vector2(66, 58))
-	back.button_down.connect(func(): touch_move.y = 1)
-	back.button_up.connect(func(): touch_move.y = 0)
+	back.button_down.connect(func(): touch_back = true)
+	back.button_up.connect(func(): touch_back = false)
 	var left := _make_button(layer, "◀", Vector2(-48, -120), Vector2(66, 58))
-	left.button_down.connect(func(): touch_move.x = -1)
-	left.button_up.connect(func(): touch_move.x = 0)
+	left.button_down.connect(func(): touch_left = true)
+	left.button_up.connect(func(): touch_left = false)
 	var right := _make_button(layer, "▶", Vector2(96, -120), Vector2(66, 58))
-	right.button_down.connect(func(): touch_move.x = 1)
-	right.button_up.connect(func(): touch_move.x = 0)
+	right.button_down.connect(func(): touch_right = true)
+	right.button_up.connect(func(): touch_right = false)
 
 func _make_button(parent: Node, text_value: String, offset: Vector2, button_size: Vector2) -> Button:
 	var button := Button.new()
@@ -211,6 +216,7 @@ func _physics_process(delta: float) -> void:
 	if player == null:
 		return
 	var input_vector := Input.get_vector("move_left", "move_right", "move_forward", "move_back")
+	touch_move = Vector2(float(touch_right) - float(touch_left), float(touch_back) - float(touch_forward))
 	input_vector += touch_move
 	input_vector = input_vector.limit_length()
 	var direction := Vector3(input_vector.x, 0, input_vector.y)
@@ -232,6 +238,8 @@ func _physics_process(delta: float) -> void:
 	else:
 		player.velocity.y = 0
 	player.move_and_slide()
+	if camera_pivot:
+		camera_pivot.global_position = player.global_position + Vector3(0, 1.45, 0)
 	if Input.is_action_just_pressed("attack") or attack_requested:
 		_attack()
 		attack_requested = false
@@ -264,6 +272,7 @@ func _damage_enemy(damage: int, skill_name: String, range_limit: float) -> void:
 		if enemy_hp <= 0:
 			enemy.queue_free()
 			enemy = null
+			enemy_defeated = true
 			xp += 35
 			_check_level()
 			_save_game()
@@ -301,6 +310,9 @@ func _save_game() -> void:
 	config.set_value("hero", "level", level)
 	config.set_value("hero", "hp", hp)
 	config.set_value("hero", "mana", mana)
+	config.set_value("world", "enemy_defeated", enemy_defeated)
+	if player and is_instance_valid(player):
+		config.set_value("hero", "position", player.global_position)
 	config.save(SAVE_PATH)
 
 func _load_game() -> void:
@@ -308,5 +320,12 @@ func _load_game() -> void:
 	if config.load(SAVE_PATH) == OK:
 		xp = int(config.get_value("hero", "xp", 0))
 		level = int(config.get_value("hero", "level", 1))
-		hp = int(config.get_value("hero", "hp", 100))
-		mana = int(config.get_value("hero", "mana", 60))
+		hp = clampi(int(config.get_value("hero", "hp", 100)), 0, 100)
+		mana = clampi(int(config.get_value("hero", "mana", 60)), 0, 100)
+		enemy_defeated = bool(config.get_value("world", "enemy_defeated", false))
+		var saved_position: Variant = config.get_value("hero", "position", player.global_position)
+		if saved_position is Vector3:
+			player.global_position = saved_position
+		if enemy_defeated and enemy and is_instance_valid(enemy):
+			enemy.queue_free()
+			enemy = null
