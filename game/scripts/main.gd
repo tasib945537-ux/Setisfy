@@ -28,6 +28,21 @@ var magic_requested := false
 var interact_requested := false
 var gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
 
+const LOOK_SENSITIVITY := 0.006
+const PITCH_SENSITIVITY := 0.004
+
+func _unhandled_input(event: InputEvent) -> void:
+	if camera == null or camera_pivot == null:
+		return
+	var look_delta := Vector2.ZERO
+	if event is InputEventScreenDrag:
+		look_delta = event.relative
+	elif event is InputEventMouseMotion and Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT):
+		look_delta = event.relative
+	if look_delta.length_squared() > 0.0:
+		camera_pivot.rotate_y(-look_delta.x * LOOK_SENSITIVITY)
+		camera.rotation.x = clampf(camera.rotation.x - look_delta.y * PITCH_SENSITIVITY, deg_to_rad(-48.0), deg_to_rad(12.0))
+
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_WM_CLOSE_REQUEST or what == NOTIFICATION_APPLICATION_PAUSED:
 		_save_game()
@@ -179,7 +194,7 @@ func _build_hud() -> void:
 	stats_label = Label.new()
 	stack.add_child(stats_label)
 	prompt_label = Label.new()
-	prompt_label.text = "WASD / arrows: move • Space: attack • E: talk"
+	prompt_label.text = "Move: WASD / arrows • Look: drag screen • Space: attack • Q: magic • E: talk"
 	stack.add_child(prompt_label)
 
 	message_label = Label.new()
