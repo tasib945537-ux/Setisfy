@@ -28,3 +28,7 @@ This is the first greybox prototype, not a finished RPG. It currently uses primi
 
 ## Performance and asset policy
 The prototype uses simple geometry and the Compatibility renderer to keep the baseline lightweight. Only original or clearly licensed assets should be added; preserve required attribution and license notices.
+
+
+## Android build
+A GitHub Actions workflow builds a debug APK and uploads it as a workflow artifact when the Android workflow is triggered. See the Actions tab for the build result.
