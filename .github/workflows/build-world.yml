@@ -7,6 +7,11 @@ on:
         required: true
         type: boolean
         default: false
+      bedrock_server_version:
+        description: "Stable Bedrock Dedicated Server version (26.x)"
+        required: true
+        type: string
+        default: "1.26.71.1"
 permissions:
   contents: read
   actions: write
@@ -14,6 +19,8 @@ jobs:
   build-world:
     if: ${{ inputs.accept_eula == true }}
     runs-on: ubuntu-22.04
+    env:
+      BDS_VERSION: ${{ inputs.bedrock_server_version }}
     steps:
       - uses: actions/checkout@v4
       - name: Download CC0 non-combat inventory textures
@@ -28,11 +35,9 @@ jobs:
               data=json.loads(pathlib.Path(path).read_text())
               assert data["format_version"] == 2
               assert data["header"]["uuid"]
-          # Parse every tracked JSON asset before packaging.
           for root in ["behavior_pack", "resource_pack"]:
               for path in pathlib.Path(root).rglob("*.json"):
                   json.loads(path.read_text())
-          # Verify custom item atlas paths and client-entity texture paths.
           atlas=json.loads(pathlib.Path("resource_pack/textures/item_texture.json").read_text())
           for entry in atlas.get("texture_data", {}).values():
               texture=entry.get("textures")
@@ -51,9 +56,13 @@ jobs:
         run: |
           python -m pip install --disable-pip-version-check Pillow
           python scripts/download_npc_skins.py
-      - name: Download official Bedrock Dedicated Server
+      - name: Download official Bedrock Dedicated Server 26.x
         run: |
-          curl --http1.1 -fL --retry 6 --retry-all-errors --retry-delay 3 --connect-timeout 30 --max-time 600 -A "Mozilla/5.0" "https://www.minecraft.net/bedrockdedicatedserver/bin-linux/bedrock-server-1.21.132.1.zip" -o bds.zip
+          case "$BDS_VERSION" in
+            1.26.*) ;;
+            *) echo "Expected a stable 1.26.x BDS version, got: $BDS_VERSION"; exit 1 ;;
+          esac
+          curl --http1.1 -fL --retry 6 --retry-all-errors --retry-delay 3 --connect-timeout 30 --max-time 600 -A "Mozilla/5.0" "https://www.minecraft.net/bedrockdedicatedserver/bin-linux/bedrock-server-$BDS_VERSION.zip" -o bds.zip
           test -s bds.zip
           unzip -tq bds.zip
           mkdir bds
@@ -83,6 +92,7 @@ jobs:
           level-type=DEFAULT
           default-player-permission-level=operator
           texturepack-required=false
+          transport=nethernet
           EOF
           (sleep 35; echo stop) | timeout 100s ./bedrock_server || test $? -eq 124
           test -d worlds/SATISFY/db
@@ -110,7 +120,7 @@ jobs:
           assert (root/"db").is_dir()
           assert (root/"level.dat").is_file()
           assert (root/"world_behavior_packs.json").is_file()
-          out = pathlib.Path("OVERGEARED-WORLD-OF-SATISFY.mcworld")
+          out = pathlib.Path("OVERGEARED-WORLD-OF-SATISFY-26X.mcworld")
           with zipfile.ZipFile(out,"w",zipfile.ZIP_DEFLATED) as z:
               for f in root.rglob("*"):
                   if f.is_file():
@@ -139,6 +149,6 @@ jobs:
           PY
       - uses: actions/upload-artifact@v4
         with:
-          name: OVERGEARED-WORLD-OF-SATISFY
-          path: OVERGEARED-WORLD-OF-SATISFY.mcworld
+          name: OVERGEARED-WORLD-OF-SATISFY-26X
+          path: OVERGEARED-WORLD-OF-SATISFY-26X.mcworld
           if-no-files-found: error
