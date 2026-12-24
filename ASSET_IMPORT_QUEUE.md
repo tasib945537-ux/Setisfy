@@ -1,7 +1,7 @@
 # OVERGEARED — External Asset Import Queue
 
 Updated: 2026-12-21
-Target: Minecraft Bedrock 1.21.132.1; low-RAM Android (Walton H10 class).
+Target: Minecraft Bedrock 26.x (BDS 1.26.71.1 build baseline); low-RAM Android (Walton H10 class).
 
 This is a source and conversion queue, not a claim that these assets are already inside a playable world. Only import assets after checking the downloaded archive, exact licence, source hash, and Bedrock conversion result.
 
@@ -41,3 +41,8 @@ This is a source and conversion queue, not a claim that these assets are already
 ## Current verified state
 
 The repository already contains an asset audit and seven-realm expansion blueprint. This file records a tighter import queue. No external 3D archive is claimed downloaded, converted, or included yet; no Bedrock in-game test is claimed.
+
+
+## 26.x compatibility gate
+
+The source assets listed above remain candidate sources, not imported Bedrock add-ons. Re-check each project's current release, explicit redistribution licence, and 26.x compatibility before inclusion. A 1.21.x label is not proof of 26.x support. Do not merge binary packs into the world until their manifests, Script API dependencies, entity schemas, textures, and runtime behavior have been validated on Bedrock 26.x.
