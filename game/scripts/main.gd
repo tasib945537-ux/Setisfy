@@ -19,6 +19,7 @@ var stats_label: Label
 var prompt_label: Label
 var touch_move := Vector2.ZERO
 var attack_requested := false
+var magic_requested := false
 var interact_requested := false
 var gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
 
@@ -182,6 +183,8 @@ func _build_hud() -> void:
 	attack_button.pressed.connect(func(): attack_requested = true)
 	var talk_button := _make_button(layer, "TALK", Vector2(-150, -174), Vector2(130, 58))
 	talk_button.pressed.connect(func(): interact_requested = true)
+	var magic_button := _make_button(layer, "MAGIC", Vector2(-150, -243), Vector2(130, 58))
+	magic_button.pressed.connect(func(): magic_requested = true)
 	var forward := _make_button(layer, "▲", Vector2(24, -185), Vector2(66, 58))
 	forward.button_down.connect(func(): touch_move.y = -1)
 	forward.button_up.connect(func(): touch_move.y = 0)
@@ -232,18 +235,32 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_just_pressed("attack") or attack_requested:
 		_attack()
 		attack_requested = false
+	if Input.is_action_just_pressed("magic") or magic_requested:
+		_cast_magic()
+		magic_requested = false
 	if Input.is_action_just_pressed("interact") or interact_requested:
 		_interact()
 		interact_requested = false
 	_update_hud()
 
 func _attack() -> void:
+	_damage_enemy(15, "Sword strike", 3.3)
+
+func _cast_magic() -> void:
+	if mana < 15:
+		_show_message("Not enough mana. Rest and prepare another spell.")
+		return
+	mana -= 15
+	_damage_enemy(25, "Arcane bolt", 9.0)
+	_save_game()
+
+func _damage_enemy(damage: int, skill_name: String, range_limit: float) -> void:
 	if enemy == null or not is_instance_valid(enemy):
 		_show_message("The training area is clear.")
 		return
-	if player.global_position.distance_to(enemy.global_position) <= 3.3:
-		enemy_hp -= 15
-		_show_message("Skill hit! Training Slime HP: %d" % max(enemy_hp, 0))
+	if player.global_position.distance_to(enemy.global_position) <= range_limit:
+		enemy_hp -= damage
+		_show_message("%s! Training Slime HP: %d" % [skill_name, max(enemy_hp, 0)])
 		if enemy_hp <= 0:
 			enemy.queue_free()
 			enemy = null
@@ -252,7 +269,7 @@ func _attack() -> void:
 			_save_game()
 			_show_message("Slime defeated! +35 XP. Progress saved.")
 	else:
-		_show_message("Move closer to the training slime.")
+		_show_message("The training slime is out of range.")
 
 func _interact() -> void:
 	if npc and player.global_position.distance_to(npc.global_position) < 4.0:
