@@ -129,7 +129,7 @@ func _make_actor(name_text: String, color: Color, pos: Vector3, is_player: bool)
 	return actor
 
 func _build_player() -> void:
-	player = _make_actor("Hero", Color(0.22, 0.55, 0.92), Vector3(0, 0.1, 5), true)
+	player = _make_actor("Hero", Color(0.22, 0.55, 0.92), Vector3(0, 1.0, 5), true)
 	camera_pivot = Node3D.new()
 	camera_pivot.position = Vector3(0, 1.45, 0)
 	player.add_child(camera_pivot)
@@ -140,7 +140,7 @@ func _build_player() -> void:
 	camera_pivot.add_child(camera)
 
 func _build_npc() -> void:
-	npc = _make_actor("VillageGuide", Color(0.88, 0.72, 0.30), Vector3(-3, 0.1, -4), false)
+	npc = _make_actor("VillageGuide", Color(0.88, 0.72, 0.30), Vector3(-3, 0.9, -4), false)
 	var tag := Label3D.new()
 	tag.text = "MIRA • GUIDE"
 	tag.position = Vector3(0, 1.35, 0)
@@ -149,7 +149,7 @@ func _build_npc() -> void:
 	npc.add_child(tag)
 
 func _build_enemy() -> void:
-	enemy = _make_actor("TrainingSlime", Color(0.72, 0.20, 0.30), Vector3(8, 0.1, 1), false)
+	enemy = _make_actor("TrainingSlime", Color(0.72, 0.20, 0.30), Vector3(8, 0.9, 1), false)
 	var tag := Label3D.new()
 	tag.text = "TRAINING SLIME"
 	tag.position = Vector3(0, 1.25, 0)
@@ -184,18 +184,18 @@ func _build_hud() -> void:
 	talk_button.pressed.connect(func(): interact_requested = true)
 	var forward := _make_button(layer, "▲", Vector2(24, -185), Vector2(66, 58))
 	forward.button_down.connect(func(): touch_move.y = -1)
-	forward.button_up.connect(func(): if touch_move.y < 0: touch_move.y = 0)
+	forward.button_up.connect(func(): touch_move.y = 0)
 	var back := _make_button(layer, "▼", Vector2(24, -55), Vector2(66, 58))
 	back.button_down.connect(func(): touch_move.y = 1)
-	back.button_up.connect(func(): if touch_move.y > 0: touch_move.y = 0)
+	back.button_up.connect(func(): touch_move.y = 0)
 	var left := _make_button(layer, "◀", Vector2(-48, -120), Vector2(66, 58))
 	left.button_down.connect(func(): touch_move.x = -1)
-	left.button_up.connect(func(): if touch_move.x < 0: touch_move.x = 0)
+	left.button_up.connect(func(): touch_move.x = 0)
 	var right := _make_button(layer, "▶", Vector2(96, -120), Vector2(66, 58))
 	right.button_down.connect(func(): touch_move.x = 1)
-	right.button_up.connect(func(): if touch_move.x > 0: touch_move.x = 0)
+	right.button_up.connect(func(): touch_move.x = 0)
 
-func _make_button(parent: Control, text_value: String, offset: Vector2, button_size: Vector2) -> Button:
+func _make_button(parent: Node, text_value: String, offset: Vector2, button_size: Vector2) -> Button:
 	var button := Button.new()
 	button.text = text_value
 	button.size = button_size
